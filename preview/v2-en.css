@@ -1,0 +1,190 @@
+/* English V2 preview overrides.
+   Reuses v2-home.css / v2-characters.css / v2-pages.css.
+   Tweaks only for longer English labels and face-safe crops at ~390px. Preview only. */
+
+html[lang="en"] { -webkit-text-size-adjust: 100%; }
+
+/* Longer English brand: wrap onto two lines instead of running under the nav pill. */
+html[lang="en"] .brand {
+  flex: 1 1 15rem;
+  min-width: 12.5rem;
+  margin-right: 6px;
+}
+html[lang="en"] .brand-txt b {
+  white-space: normal;
+  overflow-wrap: break-word;
+  line-height: 1.2;
+}
+
+/* Keep the 8 English nav labels on one row; scroll if the pill is tight. */
+html[lang="en"] .nav-links {
+  flex: 0 1 auto;
+  min-width: 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+html[lang="en"] .nav-links a {
+  flex: 0 0 auto;
+  padding: 8px 9px;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: visible;
+}
+
+.case-name,
+.fighter-name {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.case-skill {
+  white-space: normal;
+  max-width: 100%;
+}
+
+.nav-cta {
+  white-space: nowrap;
+  flex: none;
+}
+
+/* A tall 4:3 / 5:4 / 16:10 cover crop cuts the side figures out of the 16:9 playground photo.
+   Match the photo ratio on phones so both faces stay in view, and freeze the hero zoom. */
+@media (max-width: 720px) {
+  html[lang="en"] .preview-flag { overflow: visible; }
+  html[lang="en"] .preview-flag .wrap {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 6px 12px;
+    box-sizing: border-box;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+  html[lang="en"] .preview-flag .wrap::-webkit-scrollbar { height: 4px; }
+  html[lang="en"] .preview-flag .wrap > span,
+  html[lang="en"] .preview-flag .wrap > a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    max-width: none;
+    overflow: visible;
+    text-overflow: unset;
+  }
+
+  .hero-frame {
+    aspect-ratio: 16 / 9;
+  }
+  .hero-frame img {
+    object-position: 58% 50%;
+    animation: none;
+    transform: none;
+  }
+  /* Group photo is ~2.11:1; keep a wide frame so all 8 faces stay in view. */
+  .guide-frame {
+    aspect-ratio: 1822 / 863;
+  }
+  .guide-frame img {
+    object-position: 32% 48%;
+    animation: none;
+    transform: none;
+  }
+  .guide-badge {
+    top: 46px;
+    right: 10px;
+    bottom: auto;
+    max-width: none;
+  }
+  .brand-txt b {
+    font-size: 14px;
+    letter-spacing: -0.02em;
+  }
+  .hero-actions .btn {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
+  }
+  .chip {
+    white-space: nowrap;
+  }
+  .shelf-filter,
+  .guide-filter {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .shelf-filter::-webkit-scrollbar,
+  .guide-filter::-webkit-scrollbar { display: none; }
+  .shelf-filter .chip,
+  .guide-filter .chip {
+    flex: 0 0 auto;
+  }
+  .tabbar a {
+    font-size: 10.5px;
+    gap: 2px;
+    min-width: 0;
+    padding: 6px 2px;
+  }
+}
+
+@media (max-width: 400px) {
+  .hero-frame {
+    aspect-ratio: 16 / 9;
+  }
+  .hero-frame img {
+    object-position: 58% 50%;
+    animation: none;
+    transform: none;
+  }
+  .guide-frame {
+    aspect-ratio: 1822 / 863;
+  }
+  .guide-frame img {
+    object-position: 32% 48%;
+  }
+  /* Keep the badge in the upper-right sky so it does not cover the front-row purple minifigure. */
+  .guide-badge {
+    top: 46px;
+    right: 10px;
+    bottom: auto;
+    max-width: none;
+    padding: 8px 12px;
+  }
+  .guide-badge b { font-size: 16px; }
+  .guide-badge span {
+    white-space: normal;
+    text-align: right;
+  }
+  .stats-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .stats-bar::-webkit-scrollbar { display: none; }
+  .stat-pill {
+    flex: 1 1 auto;
+    padding: 0 6px;
+    font-size: 11px;
+    gap: 4px;
+    white-space: nowrap;
+    min-width: 0;
+  }
+  .count-pill {
+    white-space: nowrap;
+  }
+  .case-name,
+  .fighter-name {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+}

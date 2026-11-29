@@ -1,3 +1,9 @@
+## 2026-11-29: 英文第二代预览与角色战场预览 v2（预览提交，不替换线上正式页）
+
+- 新增 `preview/v2-en.html`、`preview/v2-en-characters.html`、`preview/v2-en.css`。INFP 用正式名 Light Chanter；线上 `en/` 仍为 Light Bard，未改。萤晶无正式英文名，未新造。
+- 新增 `preview/character-battle-v2.html/.css/.js`，本页开打，不跳转首页或 `game.html`。不改 `preview/v2-battle.*`，不改沙盒 `game.js`。星火游侠仅待机立绘，未接入未完成动作组。未开 ISTJ 动作。
+- `preview/index.html` 增加英文两页与角色战场预览入口。未提交根目录 `index.html`。未应用 SQL，未部署 Edge Function，未激活 commerce。
+
 # Development Log
 
 This log records the long-running development history for Mumu Brick Weapons. New phases should be added at the top or bottom with date, goal, shipped changes, verification, and next step.

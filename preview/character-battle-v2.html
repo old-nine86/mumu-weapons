@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fff8ed">
+<title>沐沐积木武器库 · 角色战场预览 v2</title>
+<link rel="stylesheet" href="character-battle-v2.css">
+</head>
+<body>
+<div class="preview-flag">
+  <div class="flag-inner">
+    <span class="dot" aria-hidden="true"></span>
+    <span>静态预览小样 · 不会替换线上站，也不会提交或发布</span>
+    <a href="v2-characters.html">角色图鉴</a>
+    <a href="v2-battle.html">旧战场小样</a>
+    <a href="sandbox-phase1.html">沙盒预览</a>
+  </div>
+</div>
+
+<section id="select-screen" class="screen is-active" aria-label="选择积木战士">
+  <div class="select-wrap">
+    <header class="select-hero">
+      <p class="kicker">角色战场预览 v2</p>
+      <h1>先选出自己的积木战士，<em>再进入真正的战场</em>。</h1>
+      <p class="lede">十六位官网积木战士都在名单里。选好自己、再选对手（或直接进入怪物试炼），会留在本页开战，不会跳回首页旧战场。</p>
+    </header>
+
+    <div class="pick-board" aria-live="polite">
+      <div class="pick-slot" id="slot-player">
+        <div class="ph">我方</div>
+        <b>点击下方卡片选择</b>
+        <span>先选自己出战的战士</span>
+      </div>
+      <div class="vs-bubble" aria-hidden="true">VS</div>
+      <div class="pick-slot" id="slot-enemy">
+        <div class="ph">对手</div>
+        <b>再选对手或试炼怪</b>
+        <span>不选则默认泥壳虫试炼</span>
+      </div>
+    </div>
+
+    <div class="select-actions">
+      <button type="button" class="btn btn-yellow" id="btn-enter" disabled>进入战场</button>
+      <button type="button" class="btn btn-ghost" id="btn-train-mud" disabled>与泥壳虫试炼</button>
+      <button type="button" class="btn btn-ghost" id="btn-train-grass" disabled>与草团兽试炼</button>
+      <button type="button" class="btn btn-text" id="btn-clear">清除选择</button>
+    </div>
+    <p class="hint" id="select-hint">先点一位战士作为我方。完整动作已接入的角色，战场里可走、跳、挥击。</p>
+
+    <div id="roster" class="roster"></div>
+  </div>
+</section>
+
+<section id="battle-screen" class="screen" hidden aria-label="积木战场">
+  <div class="battle-stage">
+    <canvas id="arena" width="1280" height="720" aria-label="战场画面"></canvas>
+    <div class="hud" id="hud">
+      <div class="hud-side is-player">
+        <img id="hud-player-avatar" alt="">
+        <div>
+          <b id="hud-player-name">—</b>
+          <span id="hud-player-meta">—</span>
+          <div class="hp-bar"><i id="hud-player-hp"></i></div>
+        </div>
+      </div>
+      <div class="hud-mid">
+        <span id="hud-round">积木战场</span>
+        <small id="hud-controls">A / D 或方向键移动 · W / ↑ / 空格跳跃 · J / K / 点击攻击</small>
+      </div>
+      <div class="hud-side is-enemy">
+        <div>
+          <b id="hud-enemy-name">—</b>
+          <span id="hud-enemy-meta">—</span>
+          <div class="hp-bar"><i id="hud-enemy-hp"></i></div>
+        </div>
+        <img id="hud-enemy-avatar" alt="">
+      </div>
+    </div>
+    <div class="battle-tools">
+      <button type="button" class="btn btn-ghost" id="btn-back">返回选人</button>
+      <button type="button" class="btn btn-ghost" id="btn-retry" hidden>再战一局</button>
+    </div>
+    <div class="touch-pad" id="touch-pad" aria-hidden="true">
+      <button type="button" data-key="ArrowLeft">左</button>
+      <button type="button" data-key="ArrowRight">右</button>
+      <button type="button" data-key="ArrowUp">跳</button>
+      <button type="button" data-key="KeyJ">攻</button>
+    </div>
+    <div class="overlay" id="loading" hidden>
+      <div class="overlay-card">
+        <b>正在载入战场立绘…</b>
+        <div class="load-bar"><i id="load-bar"></i></div>
+        <p id="load-text">只加载本局出战的角色与地形，不改沙盒源文件。</p>
+      </div>
+    </div>
+    <div class="overlay" id="result" hidden>
+      <div class="overlay-card">
+        <p class="kicker" id="result-kicker">本局结束</p>
+        <h2 id="result-title">胜利</h2>
+        <p id="result-text"></p>
+        <div class="select-actions">
+          <button type="button" class="btn btn-yellow" id="btn-rematch">再战一局</button>
+          <button type="button" class="btn btn-ghost" id="btn-reselect">换人再选</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="character-battle-v2.js"></script>
+</body>
+</html>

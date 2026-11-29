@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fff8ed">
+<title>Mumu Brick Weapons · English V2 Fighter Guide Preview</title>
+<link rel="stylesheet" href="v2-home.css">
+<link rel="stylesheet" href="v2-pages.css">
+<link rel="stylesheet" href="v2-characters.css">
+<link rel="stylesheet" href="v2-en.css">
+</head>
+<body>
+
+<div class="preview-flag"><div class="wrap"><span class="dot" aria-hidden="true"></span><span>EN V2 preview · not the live site</span><a href="v2-en.html">Showcase</a><a href="v2-en-characters.html" aria-current="page">Fighters</a><a href="v2-home.html">中文小样</a><a href="v2-upload.html">Upload (ZH)</a><a href="v2-world-tree.html">World Tree (ZH)</a><a href="v2-battle.html">Battle (ZH)</a><a href="v2-manual.html">Manual (ZH)</a><a href="v2-sandbox.html">Sandbox (ZH)</a><a href="v2-forum.html">Forum (ZH)</a><a href="../en/index.html">Live English site</a><a href="index.html">Preview hub</a></div></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-row">
+      <a class="brand" href="v2-en.html">
+        <span class="brand-mark" aria-hidden="true">🧱</span>
+        <span class="brand-txt">
+          <b>Brick Weapon Library · Arena</b>
+          <i>Mumu&apos;s brick toy cabinet</i>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary"><a href="v2-en.html">Showcase</a><a href="v2-upload.html">Upload</a><a href="v2-en-characters.html" class="is-current" aria-current="page">Fighters</a><a href="v2-world-tree.html">World Tree</a><a href="v2-battle.html">Battle</a><a href="v2-manual.html">Manual</a><a href="v2-sandbox.html">Sandbox</a><a href="v2-forum.html">Forum</a></nav>
+      <a class="nav-cta" href="v2-upload.html">Upload one</a>
+    </div>
+    <div class="stats-bar">
+      <span class="stat-pill"><i aria-hidden="true">🧸</i><b>16</b> Fighters</span>
+      <span class="stat-pill"><i aria-hidden="true">🧩</i><b>4</b> Groups</span>
+      <span class="stat-pill"><i aria-hidden="true">⚔️</i><b>3</b> Types</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="guide-hero">
+    <div class="guide-frame">
+      <img src="../assets/banner-characters-bricks.png" alt="Eight brick minifigures in different brick armor posing together in front of a macaron-colored brick castle" fetchpriority="high" width="1822" height="863">
+      <span class="guide-tag">Group photo · in front of the brick castle</span>
+      <span class="guide-badge"><b>16 fighters</b><span>brick fighters · 4 groups</span></span>
+    </div>
+
+    <div class="wrap guide-head">
+      <div>
+        <h1>16 brick fighters, <em>each in a cabinet cell</em>.</h1>
+        <p class="guide-lede">One MBTI personality and one favored weapon each. Open a card to see the battle stats and lines already recorded on the live English site.</p>
+      </div>
+      <div class="guide-counts" aria-label="Fighters per group">
+        <span class="count-pill" data-g="NT">NT Sages <b>4</b></span>
+        <span class="count-pill" data-g="NF">NF Idealists <b>4</b></span>
+        <span class="count-pill" data-g="SJ">SJ Guardians <b>4</b></span>
+        <span class="count-pill" data-g="SP">SP Scouts <b>4</b></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="roster">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="head-txt">
+          <h2>Fighter guide</h2>
+          <p id="rosterSub">16 fighters, grouped by MBTI</p>
+        </div>
+        <div class="guide-filter" role="group" aria-label="Filter by group">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All 16</button>
+          <button class="chip" type="button" data-filter="NT" data-kind="NT" aria-pressed="false">🧠 NT Sages 4</button>
+          <button class="chip" type="button" data-filter="NF" data-kind="NF" aria-pressed="false">🌱 NF Idealists 4</button>
+          <button class="chip" type="button" data-filter="SJ" data-kind="SJ" aria-pressed="false">🛡️ SJ Guardians 4</button>
+          <button class="chip" type="button" data-filter="SP" data-kind="SP" aria-pressed="false">⚡ SP Scouts 4</button>
+        </div>
+      </div>
+
+      <div class="guide-grid" id="rosterGrid">
+        <button class="fighter" type="button" data-id="1" data-group="NT" aria-label="Open Blaze Commander details">
+          <div class="fighter-stage" style="--rot:-1.2deg">
+            <span class="fighter-no">01</span>
+            <span class="fighter-mbti" data-g="NT">ENTJ</span>
+            <img class="fighter-avatar" src="../assets/characters/entj-avatar.webp" alt="Blaze Commander (ENTJ Commander) brick fighter portrait" width="512" height="512" loading="lazy">
+          </div>
+          <div class="fighter-info">
+            <span class="fighter-name">Blaze Commander</span>
+            <span class="fighter-kind">ENTJ · Commander</span>
+            <span class="fighter-weapon" data-w="sword">Prefers Sword</span>
+          </div>
+        </button>
+        <button class="fighter" type="button" data-id="2" data-group="NT" aria-label="Open Shadow Architect details">
+          <div class="fighter-stage" style="--rot:1.0deg">
+            <span class="fighter-no">02</span>
+            <span class="fighter-mbti" data-g="NT">INTJ</span>
+            <img class="fighter-avatar" src="../assets/characters/intj-avatar.webp" alt="Shadow Architect (INTJ Architect) brick fighter portrait" width="512" height="512" loading="lazy">
+          </div>
+          <div class="fighter-info">
+            <span class="fighter-name">Shadow Architect</span>
+            <span class="fighter-kind">INTJ · Architect</span>
+            <span class="fighter-weapon" data-w="sword">Prefers Sword</span>
+          </div>
+        </button>
+        <button class="fighter" type="button" data-id="3" data-group="NT" aria-label="Open Gear Genius details">
+          <div class="fighter-stage" style="--rot:-0.8deg">
+            <span class="fighter-no">03</span>
+            <span class="fighter-mbti" data-g="NT">INTP</span>
+            <img class="fighter-avatar" src="../assets/characters/intp-avatar.webp" alt="Gear Genius (INTP Logician) brick fighter portrait" width="512" height="512" loading="lazy">
+          </div>
+          <div class="fighter-info">
+            <span class="fighter-name">Gear Genius</span>
+            <span class="fighter-kind">INTP · Logician</span>
+            <span class="fighter-weapon" data-w="gun">Prefers Gun</span>
+          </div>
+        </button>
+        <button class="fighter" type="button" data-id="4" data-group="NT" aria-label="Open Spark Trickster details">
+          <div class="fighter-stage" style="--rot:1.3deg">
+            <span class="fighter-no">04</span>
+            <span class="fighter-mbti" data-g="NT">ENTP</span>
+            <img class="fighter-avatar" src="../assets/characters/entp-avatar.webp" alt="Spark Trickster (ENTP Debater) brick fighter portrait" width="512" height="512" loading="lazy">
+          </div>
+          <div class="fighter-info">
+            <span class="fighter-name">Spark Trickster</span>
+            <span class="fighter-kind">ENTP · Debater</span>
+            <span class="fighter-weapon" data-w="gun">Prefers Gun</span>
+          </div>
+        </button>
+        <button class="fighter" type="button" data-id="5" data-group="NF" aria-label="Open Radiant Mentor details">
+          <div class="fighter-stage" style="--rot:-1.4deg">
+            <span class="fighter-no">05</span>
+            <span class="fighter-mbti" data-g="NF">ENFJ</span>
+            <img class="fighter-avatar" src="../assets/characters/enfj-avatar.webp" alt="Radiant Mentor (ENFJ Protagonist) brick fighter portrait" width="512" height="512" loading="lazy">
+          </div>
+          <div class="fighter-info">
+            <span class="fighter-name">Radiant Mentor</span>
+            <span class="fighter-kind">ENFJ · Protagonist</span>
+            <span class="fighter-weapon" data-w="sword">Prefers Sword</span>
+          </div>
+        </button>
+        <button class="fighter" type="button" data-id="6" data-group="NF" aria-label="Open Moon Oracle details">
+          <div class="fighter-stage" style="--rot:0.9deg">
+            <span class="fighter-no">06</span>
+            <span class="fighter-mbti" data-g="NF">INFJ</span>
+            <img class="fighter-avatar" src="../assets/characters/infj-avatar.webp" alt="Moon Oracle (INFJ Advocate) brick fighter portrait" width="512" height="512" loading="lazy">
+          </div>
+          <div class="fighter-info">
+            <span class="fighter-name">Moon Oracle</span>
+            <span class="fighter-kind">INFJ · Advocate</span>
+            <span class="fighter-weapon" data-w="spear">Prefers Spear</span>
+          </div>
+        </button>
+        <button class="fighter" type="button" data-id="7" data-group="NF" aria-label="Open Light Chanter details">
+          <div class="fighter-stage" style="--rot:-1.0deg">
+            <span class="fighter-no">07</span>
+            <span class="fighter-mbti" data-g="NF">INFP</span>
+            <img class="fighter-avatar" src="../assets/characters/infp-avatar.webp" alt="Light Chanter (INFP Mediator) brick fighter portrait" width="512" height="512" loading="lazy">
+          </div>
+          <div class="fighter-info">
+            <span class="fighter-name">Light Chanter</span>
+            <span class="fighter-kind">INFP · Mediator</span>
+            <span class="fighter-weapon" data-w="spear">Prefers Spear</span>
+          </div>
+        </button>
+        <button class="fighter" type="button" data-id="8" data-group="NF" aria-label="Open Spark Ranger details">
+          <div class="fighter-stage" style="--rot:1.2deg">
+            <span class="fighter-no">08</span>
+            <span class="fighter-mbti" data-g="NF">ENFP</span>
+            <img class="fighter-avatar" src="../assets/characters/enfp-avatar.webp" alt="Spark Ranger (ENFP Campaigner) brick fighter portrait" width="512" height="512" loading="lazy">
+          </div>
+          <div class="fighter-info">
+            <span class="fighter-name">Spark Ranger</span>
+            <span class="fighter-kind">ENFP · Campaigner</span>
+            <span class="fighter-weapon" data-w="gun">Prefers Gun</span>
+          </div>
+        </button>
+        <button class="fighter" type="button" data-id="9" data-group="SJ" aria-label="Open Blueprint Inspector details">
+          <div class="fighter-stage" style="--rot:-0.9deg">
+            <span class="fighter-no">09</span>
+            <span class="fighter-mbti" data-g="SJ">ISTJ</span>
+            <img class="fighter-avatar" src="../assets/characters/istj-avatar.webp" alt="Blueprint Inspector (ISTJ Logistician) brick fighter portrait" width="512" height="512" loading="lazy">
+          </div>
+          <div class="fighter-info">
+            <span class="fighter-name">Blueprint Inspector</span>
+            <span class="fighter-kind">ISTJ · Logistician</span>
+            <span class="fighter-weapon" data-w="sword">Prefers Sword</span>
+          </div>
+        </button>
+        <button class="fighter" type="button" data-id="10" data-group="SJ" aria-label="Open Shield Guardian details">
+          <div class="fighter-stage" style="--rot:1.4deg">
+            <span class="fighter-no">10</span>
+            <span class="fighter-mbti" data-g="SJ">ISFJ</span>
+            <img class="fighter-avatar" src="../assets/characters/isfj-avatar.webp" alt="Shield Guardian (ISFJ Defender) brick fighter portrait" width="512" height="512" loading="lazy">
+          </div>
+          <div class="fighter-info">
+            <span class="fighter-name">Shield Guardian</span>
+            <span class="fighter-kind">ISFJ · Defender</span>
+            <span class="fighter-weapon" data-w="spear">Prefers Spear</span>
+          </div>
+        </button>
+        <button class="fighter" type="button" data-id="11" data-group="SJ" aria-label="Open Iron Marshal details">
+          <div class="fighter-stage" style="--rot:-1.3deg">
+            <span class="fighter-no">11</span>
+            <span class="fighter-mbti" data-g="SJ">ESTJ</span>
+            <img class="fighter-avatar" src="../assets/characters/estj-avatar.webp" alt="Iron Marshal (ESTJ Executive) brick fighter portrait" width="512" height="512" loading="lazy">
+          </div>
+          <div class="fighter-info">
+            <span class="fighter-name">Iron Marshal</span>
+            <span class="fighter-kind">ESTJ · Executive</span>
+            <span class="fighter-weapon" data-w="gun">Prefers Gun</span>
+          </div>
+        </button>
+        <button class="fighter" type="button" data-id="12" data-group="SJ" aria-label="Open Heart Keeper details">
+          <div class="fighter-stage" style="--rot:0.8deg">
+            <span class="fighter-no">12</span>
+            <span class="fighter-mbti" data-g="SJ">ESFJ</span>
+            <img class="fighter-avatar" src="../assets/characters/esfj-avatar.webp" alt="Heart Keeper (ESFJ Consul) brick fighter portrait" width="512" height="512" loading="lazy">
+          </div>
+          <div class="fighter-info">
+            <span class="fighter-name">Heart Keeper</span>
+            <span class="fighter-kind">ESFJ · Consul</span>
+            <span class="fighter-weapon" data-w="spear">Prefers Spear</span>
+          </div>
+        </button>
+        <button class="fighter" type="button" data-id="13" data-group="SP" aria-label="Open Lone Hunter details">
+          <div class="fighter-stage" style="--rot:-1.1deg">
+            <span class="fighter-no">13</span>
+            <span class="fighter-mbti" data-g="SP">ISTP</span>
+            <img class="fighter-avatar" src="../assets/characters/istp-avatar.webp" alt="Lone Hunter (ISTP Virtuoso) brick fighter portrait" width="512" height="512" loading="lazy">
+          </div>
+          <div class="fighter-info">
+            <span class="fighter-name">Lone Hunter</span>
+            <span class="fighter-kind">ISTP · Virtuoso</span>
+            <span class="fighter-weapon" data-w="gun">Prefers Gun</span>
+          </div>
+        </button>
+        <button class="fighter" type="button" data-id="14" data-group="SP" aria-label="Open Crimson Artist details">
+          <div class="fighter-stage" style="--rot:1.1deg">
+            <span class="fighter-no">14</span>
+            <span class="fighter-mbti" data-g="SP">ISFP</span>
+            <img class="fighter-avatar" src="../assets/characters/isfp-avatar.webp" alt="Crimson Artist (ISFP Adventurer) brick fighter portrait" width="512" height="512" loading="lazy">
+          </div>
+          <div class="fighter-info">
+            <span class="fighter-name">Crimson Artist</span>
+            <span class="fighter-kind">ISFP · Adventurer</span>
+            <span class="fighter-weapon" data-w="sword">Prefers Sword</span>
+          </div>
+        </button>
+        <button class="fighter" type="button" data-id="15" data-group="SP" aria-label="Open Thunder Scout details">
+          <div class="fighter-stage" style="--rot:-0.7deg">
+            <span class="fighter-no">15</span>
+            <span class="fighter-mbti" data-g="SP">ESTP</span>
+            <img class="fighter-avatar" src="../assets/characters/estp-avatar.webp" alt="Thunder Scout (ESTP Entrepreneur) brick fighter portrait" width="512" height="512" loading="lazy">
+          </div>
+          <div class="fighter-info">
+            <span class="fighter-name">Thunder Scout</span>
+            <span class="fighter-kind">ESTP · Entrepreneur</span>
+            <span class="fighter-weapon" data-w="gun">Prefers Gun</span>
+          </div>
+        </button>
+        <button class="fighter" type="button" data-id="16" data-group="SP" aria-label="Open Sunburst Dancer details">
+          <div class="fighter-stage" style="--rot:1.3deg">
+            <span class="fighter-no">16</span>
+            <span class="fighter-mbti" data-g="SP">ESFP</span>
+            <img class="fighter-avatar" src="../assets/characters/esfp-avatar.webp" alt="Sunburst Dancer (ESFP Entertainer) brick fighter portrait" width="512" height="512" loading="lazy">
+          </div>
+          <div class="fighter-info">
+            <span class="fighter-name">Sunburst Dancer</span>
+            <span class="fighter-kind">ESFP · Entertainer</span>
+            <span class="fighter-weapon" data-w="sword">Prefers Sword</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="guide-foot">
+        <span>Names, MBTI types, and battle stats follow the live English site. INFP uses the official V2 name Light Chanter (the live English page still says Light Bard). Defense and defeat lines are not recorded in English yet, so those groups stay hidden.</span>
+        <a class="quiet-link" href="v2-en.html#shelf">Browse the weapon showcase first →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Mumu Brick Weapons · brick weapon collection and display</span>
+    <span>English V2 fighter-guide preview · <a href="../en/index.html">live English site</a> · <a href="v2-characters.html">Chinese V2</a></span>
+  </div>
+</footer>
+
+<nav class="tabbar" aria-label="Mobile">
+  <a href="v2-en.html#shelf"><span class="ic" aria-hidden="true">🗄️</span>Showcase</a>
+  <a href="v2-en-characters.html" class="is-current"><span class="ic" aria-hidden="true">👥</span>Fighters</a>
+  <a href="../game.html"><span class="ic" aria-hidden="true">🎮</span>Arena</a>
+  <a href="v2-en.html#upload"><span class="ic" aria-hidden="true">＋</span>Upload</a>
+  <a href="../en/index.html"><span class="ic" aria-hidden="true">🏛️</span>Live</a>
+</nav>
+
+<div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetName" hidden>
+  <button class="sheet-close" type="button" id="sheetClose" aria-label="Close details">✕</button>
+  <div class="sheet-scroll" id="sheetScroll">
+    <div class="sheet-stage">
+      <img id="sheetImg" src="" alt="">
+    </div>
+
+    <div class="sheet-head">
+      <div>
+        <h2 class="sheet-name" id="sheetName"></h2>
+        <p class="sheet-line" id="sheetLine"></p>
+      </div>
+      <span class="sheet-mbti"><b id="sheetMbti"></b><span id="sheetMbtiName"></span></span>
+    </div>
+
+    <div class="sheet-tags" id="sheetTags"></div>
+
+    <p class="sheet-quote" id="sheetQuote"></p>
+
+    <div class="sheet-block">
+      <h3>Battle stats</h3>
+      <p class="hint">Values come from the live-site character data</p>
+      <div class="stats" id="sheetStats"></div>
+    </div>
+
+    <div class="sheet-block">
+      <h3>Lines</h3>
+      <p class="hint">Only lines already recorded on the live English site</p>
+      <div class="quotes" id="sheetQuotes"></div>
+    </div>
+
+    <p class="sheet-src">This V2 character page is a visual preview only. It does not connect to the backend or replace the live site.</p>
+  </div>
+</aside>
+
+<script>
+(function () {
+  var DATA = [{"id":1,"name":"Blaze Commander","mbti":"ENTJ","mbtiName":"Commander","group":"NT","groupName":"Sages","weaponPref":"sword","weaponLabel":"Sword","stats":{"atk":95,"def":70,"crit":0.18},"quotes":{"atk":["Forward formation!","Break the line!"],"sp":["Crownblade Rally!","Command Mode online!"],"win":"Victory follows a clear order."},"avatar":"../assets/characters/entj-avatar.webp","position":"../assets/characters/entj-position.png","subtitle":"Battle commander / offensive leader","quote":"I do not wait for victory. I arrange it.","tags":["Blazing command sword","Red-gold armor","High-pressure push","Chaos / delay / inefficiency"]},{"id":2,"name":"Shadow Architect","mbti":"INTJ","mbtiName":"Architect","group":"NT","groupName":"Sages","weaponPref":"sword","weaponLabel":"Sword","stats":{"atk":85,"def":80,"crit":0.22},"quotes":{"atk":["Calculated strike.","I saw that opening."],"sp":["Quantum Strategy Blade!","Checkmate route found."],"win":"The model was correct."},"avatar":"../assets/characters/intj-avatar.webp","position":"../assets/characters/intj-position.png","subtitle":"Strategic planner / efficiency optimizer","quote":"I am not solving problems. I am optimizing the code of the world.","tags":["Quantum Strategy Blade","Energy visor","Purple-black palette","Low efficiency / chaos / meaningless small talk"]},{"id":3,"name":"Gear Genius","mbti":"INTP","mbtiName":"Logician","group":"NT","groupName":"Sages","weaponPref":"gun","weaponLabel":"Gun","stats":{"atk":78,"def":65,"crit":0.25},"quotes":{"atk":["Testing hypothesis.","Interesting reaction."],"sp":["Logic Overclock!","Prototype burst!"],"win":"Data says that worked."},"avatar":"../assets/characters/intp-avatar.webp","position":"../assets/characters/intp-position.png","subtitle":"Logic engineer / prototype tactician","quote":"Give me ten seconds. I need to test a very unreasonable idea.","tags":["Prototype blaster","Blue tech suit","Logic overclock","No data / forced decisions / boring answers"]},{"id":4,"name":"Spark Trickster","mbti":"ENTP","mbtiName":"Debater","group":"NT","groupName":"Sages","weaponPref":"gun","weaponLabel":"Gun","stats":{"atk":88,"def":60,"crit":0.2},"quotes":{"atk":["Try this argument!","Counterpoint: boom."],"sp":["Chaos Spark Trap!","Debate Finale!"],"win":"See? My wild idea was right."},"avatar":"../assets/characters/entp-avatar.webp","position":"../assets/characters/entp-position.png","subtitle":"Creative disruptor / trap designer","quote":"If the rules are dull, that proves they need an explosive upgrade.","tags":["Spark trap staff","Purple-orange armor","Idea explosion","Boredom / rigid plans / no experiments"]},{"id":5,"name":"Radiant Mentor","mbti":"ENFJ","mbtiName":"Protagonist","group":"NF","groupName":"Idealists","weaponPref":"sword","weaponLabel":"Sword","stats":{"atk":82,"def":75,"crit":0.15},"quotes":{"atk":["Together, move!","Light the path!"],"sp":["Heroic Beacon Slash!","Team Heart Burst!"],"win":"Everyone gets stronger together."},"avatar":"../assets/characters/enfj-avatar.webp","position":"../assets/characters/enfj-position.png","subtitle":"Team beacon / heroic guide","quote":"A real victory makes everyone believe they can shine.","tags":["Radiant hero blade","Green-gold armor","Team inspiration","Isolation / silence / lost hope"]},{"id":6,"name":"Moon Oracle","mbti":"INFJ","mbtiName":"Advocate","group":"NF","groupName":"Idealists","weaponPref":"spear","weaponLabel":"Spear","stats":{"atk":72,"def":85,"crit":0.17},"quotes":{"atk":["I felt this moment.","Quiet pierce."],"sp":["Moonlit Prophecy!","Guardian Starline!"],"win":"The future chose kindness."},"avatar":"../assets/characters/infj-avatar.webp","position":"../assets/characters/infj-position.png","subtitle":"Destiny guardian / quiet prophet","quote":"I see more than victory. I see where everyone needs to arrive.","tags":["Moon crystal staff","Mint-purple armor","Prophecy barrier","Coldness / imbalance / losing the original purpose"]},{"id":7,"name":"Light Chanter","mbti":"INFP","mbtiName":"Mediator","group":"NF","groupName":"Idealists","weaponPref":"spear","weaponLabel":"Spear","stats":{"atk":65,"def":72,"crit":0.14},"quotes":{"atk":["For the tiny dream!","Gentle but bright."],"sp":["Storybook Star Lance!","Wishful Prism!"],"win":"Even soft bricks can shine."},"avatar":"../assets/characters/infp-avatar.webp","position":"../assets/characters/infp-position.png","subtitle":"Dream keeper / story defender","quote":"As long as the dream still glows, the brick castle will not fall.","tags":["Storybook light staff","Cream-gold armor","Ideal echo","Roughness / distortion / no story"]},{"id":8,"name":"Spark Ranger","mbti":"ENFP","mbtiName":"Campaigner","group":"NF","groupName":"Idealists","weaponPref":"gun","weaponLabel":"Gun","stats":{"atk":90,"def":55,"crit":0.19},"quotes":{"atk":["New plan, now!","Adventure shot!"],"sp":["Firework Idea Storm!","Rainbow Rush!"],"win":"That was amazingly unplanned."},"avatar":"../assets/characters/enfp-avatar.webp","position":"../assets/characters/enfp-position.png","subtitle":"Idea ranger / surprise attacker","quote":"Winning matters, but first the battle has to be fun!","tags":["Firework blaster","Orange-yellow armor","First-spark inspiration","Boredom / repetition / being boxed in"]},{"id":9,"name":"Blueprint Inspector","mbti":"ISTJ","mbtiName":"Logistician","group":"SJ","groupName":"Guardians","weaponPref":"sword","weaponLabel":"Sword","stats":{"atk":70,"def":92,"crit":0.1},"quotes":{"atk":["By the rules.","Measured cut."],"sp":["Precision Audit Blade!","Checklist Lockdown!"],"win":"Correct procedure wins."},"avatar":"../assets/characters/istj-avatar.webp","position":"../assets/characters/istj-position.png","subtitle":"Quality controller / order keeper","quote":"Rules are not limits. They are the guarantee that everything runs correctly.","tags":["Precision Calibrator","Goggle details","Deep-blue palette","Chaos / mistakes / rule breaking"]},{"id":10,"name":"Shield Guardian","mbti":"ISFJ","mbtiName":"Defender","group":"SJ","groupName":"Guardians","weaponPref":"spear","weaponLabel":"Spear","stats":{"atk":60,"def":98,"crit":0.08},"quotes":{"atk":["Stay behind me.","I will hold."],"sp":["Warm Wall Formation!","Guardian Bloom!"],"win":"Safe and sound."},"avatar":"../assets/characters/isfj-avatar.webp","position":"../assets/characters/isfj-position.png","subtitle":"Warm defender / gentle frontline","quote":"Stand behind me. The shield will handle the rest.","tags":["Holy round shield","Sage armor","Protective field","Injured teammates / broken defense / coldness"]},{"id":11,"name":"Iron Marshal","mbti":"ESTJ","mbtiName":"Executive","group":"SJ","groupName":"Guardians","weaponPref":"gun","weaponLabel":"Gun","stats":{"atk":92,"def":78,"crit":0.12},"quotes":{"atk":["Execute order.","Hold the line!"],"sp":["Command Barrage!","Iron Rule Volley!"],"win":"Discipline carried the day."},"avatar":"../assets/characters/estj-avatar.webp","position":"../assets/characters/estj-position.png","subtitle":"Field executive / order enforcer","quote":"A good plan is not decoration. It is a command waiting to happen.","tags":["Command blaster","Iron-gray armor","Tactical order","Sloppiness / excuses / chaos"]},{"id":12,"name":"Heart Keeper","mbti":"ESFJ","mbtiName":"Consul","group":"SJ","groupName":"Guardians","weaponPref":"spear","weaponLabel":"Spear","stats":{"atk":68,"def":88,"crit":0.11},"quotes":{"atk":["For my friends!","Careful push!"],"sp":["Cheer Squad Shield!","Festival Guard!"],"win":"We won because we cared."},"avatar":"../assets/characters/esfj-avatar.webp","position":"../assets/characters/esfj-position.png","subtitle":"Morale supporter / team protector","quote":"If everyone is still smiling, this battle is not over.","tags":["Festival guard spear","Warm rose armor","Cheer shield","Loneliness / conflict / ignored feelings"]},{"id":13,"name":"Lone Hunter","mbti":"ISTP","mbtiName":"Virtuoso","group":"SP","groupName":"Scouts","weaponPref":"gun","weaponLabel":"Gun","stats":{"atk":88,"def":62,"crit":0.24},"quotes":{"atk":["Clean shot.","I fixed the angle."],"sp":["Silent Mechanic Burst!","Toolbox Snipe!"],"win":"Simple mechanism. Good result."},"avatar":"../assets/characters/istp-avatar.webp","position":"../assets/characters/istp-position.png","subtitle":"Mechanic hunter / precision striker","quote":"No speech needed. The mechanism will answer.","tags":["Silent blaster","Toolbox armor","Clean shot","Noise / overplanning / broken tools"]},{"id":14,"name":"Crimson Artist","mbti":"ISFP","mbtiName":"Adventurer","group":"SP","groupName":"Scouts","weaponPref":"sword","weaponLabel":"Sword","stats":{"atk":75,"def":58,"crit":0.2},"quotes":{"atk":["Make it beautiful!","Paint with sparks."],"sp":["Scarlet Stage Slash!","Canvas Flame!"],"win":"That battle had style."},"avatar":"../assets/characters/isfp-avatar.webp","position":"../assets/characters/isfp-position.png","subtitle":"Battle artist / stylish duelist","quote":"If it must be a fight, at least make it beautiful.","tags":["Scarlet stage blade","Crimson-gold armor","Artful rhythm","Ugly rules / dull colors / no feeling"]},{"id":15,"name":"Thunder Scout","mbti":"ESTP","mbtiName":"Entrepreneur","group":"SP","groupName":"Scouts","weaponPref":"gun","weaponLabel":"Gun","stats":{"atk":93,"def":50,"crit":0.21},"quotes":{"atk":["Go fast!","No brakes!"],"sp":["Lightning Jump Shot!","Arena Breaker!"],"win":"Speed solved everything."},"avatar":"../assets/characters/estp-avatar.webp","position":"../assets/characters/estp-position.png","subtitle":"Speed attacker / arena breaker","quote":"Thinking is fine. Moving first is better.","tags":["Thunder jump blaster","Yellow assault armor","Fast tempo","Waiting / hesitation / slow plans"]},{"id":16,"name":"Sunburst Dancer","mbti":"ESFP","mbtiName":"Entertainer","group":"SP","groupName":"Scouts","weaponPref":"sword","weaponLabel":"Sword","stats":{"atk":80,"def":55,"crit":0.18},"quotes":{"atk":["Spotlight on!","Spin and strike!"],"sp":["Golden Encore Slash!","Party Finale!"],"win":"The crowd deserved a show."},"avatar":"../assets/characters/esfp-avatar.webp","position":"../assets/characters/esfp-position.png","subtitle":"Show finisher / spotlight fighter","quote":"The crowd came for a show, so I brought the sun.","tags":["Golden encore sword","Sunburst armor","Stage finish","Silence / no audience / gray days"]}];
+
+  var byId = {};
+  DATA.forEach(function (d) { byId[d.id] = d; });
+
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.fighter'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.guide-filter .chip'));
+  var sub = document.getElementById('rosterSub');
+
+  function applyFilter(f) {
+    var shown = 0;
+    cards.forEach(function (card) {
+      var show = f === 'all' || card.dataset.group === f;
+      card.hidden = !show;
+      if (show) shown += 1;
+    });
+    var label = {
+      all: 'fighters, grouped by MBTI',
+      NT: 'NT Sages',
+      NF: 'NF Idealists',
+      SJ: 'SJ Guardians',
+      SP: 'SP Scouts'
+    }[f] || 'fighters';
+    sub.textContent = shown + ' ' + label;
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+      applyFilter(chip.dataset.filter);
+    });
+  });
+
+  var sheet = document.getElementById('sheet');
+  var backdrop = document.getElementById('sheetBackdrop');
+  var scroller = document.getElementById('sheetScroll');
+  var closeBtn = document.getElementById('sheetClose');
+  var lastFocus = null;
+  var elImg = document.getElementById('sheetImg');
+  var elName = document.getElementById('sheetName');
+  var elLine = document.getElementById('sheetLine');
+  var elMbti = document.getElementById('sheetMbti');
+  var elMbtiName = document.getElementById('sheetMbtiName');
+  var elTags = document.getElementById('sheetTags');
+  var elQuote = document.getElementById('sheetQuote');
+  var elStats = document.getElementById('sheetStats');
+  var elQuotes = document.getElementById('sheetQuotes');
+
+  function pct(value, max) {
+    return Math.max(0, Math.min(100, Math.round(value / max * 100)));
+  }
+
+  function bar(label, value, max) {
+    return '<div class="stat"><span class="stat-k">' + label + '</span><span class="stat-track"><i style="width:' + pct(value, max) + '%"></i></span><span class="stat-v">' + value + '</span></div>';
+  }
+
+  function quoteGroup(label, lines, extra) {
+    if (!lines || !lines.length) return '';
+    var body = lines.map(function (q) {
+      return '<p>' + q.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</p>';
+    }).join('');
+    return '<div class="qgroup' + (extra ? ' ' + extra : '') + '"><h4>' + label + '</h4>' + body + '</div>';
+  }
+
+  function open(id) {
+    var d = byId[id];
+    if (!d) return;
+    lastFocus = document.activeElement;
+    elImg.src = d.position;
+    elImg.alt = d.name + ' full-body brick fighter';
+    elName.textContent = d.name;
+    elLine.textContent = d.subtitle;
+    elMbti.textContent = d.mbti;
+    elMbtiName.textContent = d.mbtiName;
+    elTags.innerHTML = d.tags.map(function (t) {
+      return '<span>' + t.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>';
+    }).join('');
+    elQuote.textContent = d.quote;
+    elStats.innerHTML =
+      bar('ATK', d.stats.atk, 100) +
+      bar('DEF', d.stats.def, 100) +
+      bar('CRIT', Math.round(d.stats.crit * 100), 30);
+    var q = d.quotes || {};
+    elQuotes.innerHTML =
+      quoteGroup('Entrance / attack', q.atk) +
+      quoteGroup('Defense / hit', q.def) +
+      quoteGroup('Special', q.sp) +
+      quoteGroup('Victory', q.win ? [q.win] : [], 'win') +
+      quoteGroup('Defeat', q.lose ? [q.lose] : [], 'lose');
+    scroller.scrollTop = 0;
+    sheet.removeAttribute('hidden');
+    backdrop.removeAttribute('hidden');
+    void sheet.offsetWidth;
+    sheet.classList.add('is-on');
+    backdrop.classList.add('is-on');
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+  }
+
+  function close() {
+    sheet.classList.remove('is-on');
+    backdrop.classList.remove('is-on');
+    document.body.style.overflow = '';
+    setTimeout(function () {
+      if (!sheet.classList.contains('is-on')) {
+        sheet.setAttribute('hidden', '');
+        backdrop.setAttribute('hidden', '');
+      }
+    }, 340);
+    if (lastFocus) lastFocus.focus();
+  }
+
+  cards.forEach(function (card) {
+    card.addEventListener('click', function () { open(Number(card.dataset.id)); });
+  });
+  closeBtn.addEventListener('click', close);
+  backdrop.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && sheet.classList.contains('is-on')) close();
+  });
+})();
+</script>
+
+</body>
+</html>
