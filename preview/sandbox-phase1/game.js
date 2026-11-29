@@ -40,6 +40,12 @@ const officialWeapons = [
   ['等离子炮','gun'], ['彩虹光剑','sword'], ['机关弩','gun']
 ].map(([name, type], i) => ({ id: `weapon${i + 1}`, name, type,
   src: `../assets/weapon-showcases/weapon-${String(i + 1).padStart(2, '0')}.webp` }));
+const showcaseImages = officialWeapons.map(weapon => {
+  const image = new Image();
+  image.fetchPriority = 'high';
+  image.src = weapon.src;
+  return image;
+});
 const artBase = 'sandbox-phase1/art/cropped/';
 const artImages = {};
 const actionFrames = {

@@ -20,6 +20,7 @@ This log records the long-running development history for Mumu Brick Weapons. Ne
 - 推广：第 1–2 天成片已在 `promotion/`，第 3–7 天仅有脚本；`metrics.csv` 无实测。未代发抖音/快手。赞赏码与商品链接仍待站长提供。
 - 随后修沙盒预览重新生成世界：已选角色时按该角色武器偏好恢复官库武器格，不再空成「当前官库武器」且数量为 0。本地核过炎之统帅恢复键刃黄金圣剑、光之咏者恢复三叉戟，名称、数量 1 与武器图都在。仍只改预览 `preview/sandbox-phase1/game.js`，不替换 `game.html`。
 - 更正并修复资源路径：角色头像与官库武器图原写 `../../assets/...`，从 `preview/sandbox-phase1.html` 会解析到站点外而 404。此前本地核重新生成时能看到武器图，是测试副本改成了完整线上地址，不代表线上。已改为 `../assets/...`。按相对路径本地核过炎之统帅、光之咏者头像和武器缩略图能显示；三叉戟图本身很高，格内只占一条竖条，属原图比例不是破图。此路径问题自沙盒预览首次提交就有。仍只改预览，不替换 `game.html`。
+- 随后预加载官库橱窗图：路径改对后，线上硬刷新刚打开背包时，11 张里常只有已装备和少数已下完的有图，其余是深色方块；等下载完都能显示，地址 `../assets/weapon-showcases/` 为 200，不是 404。角色动作 PNG、头像和持武 PNG 一起排队，橱窗 webp 未预加载。已在定义 `officialWeapons` 之后、角色图 `new Image()` 之前，对 11 张橱窗 webp 以 `fetchPriority = 'high'` 预加载。本地相对路径、Disable cache、Slow 3G 下刚打开背包 11 张都能看到积木武器，naturalWidth 与文件一致。未改 `object-fit`、未改三叉戟竖条、未改 `fresh()` 恢复武器格。仍只改预览，不替换 `game.html`。
 
 下一步：星火游侠补齐动作前不要写成完整九帧接入；角色战场预览重做与英文第二代预览仍在 `preview/` 进行；正式替换线上页、应用 SQL、部署函数、激活商业链接须另行确认。
 
