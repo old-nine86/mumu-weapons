@@ -3,6 +3,7 @@
 - 新增 `preview/v2-en.html`、`preview/v2-en-characters.html`、`preview/v2-en.css`。INFP 用正式名 Light Chanter；线上 `en/` 仍为 Light Bard，未改。萤晶无正式英文名，未新造。
 - 新增 `preview/character-battle-v2.html/.css/.js`，本页开打，不跳转首页或 `game.html`。不改 `preview/v2-battle.*`，不改沙盒 `game.js`。星火游侠仅待机立绘，未接入未完成动作组。未开 ISTJ 动作。
 - `preview/index.html` 增加英文两页与角色战场预览入口。未提交根目录 `index.html`。未应用 SQL，未部署 Edge Function，未激活 commerce。
+- 随后修 `character-battle-v2`：立绘解码完成并画出站姿、关掉载入遮罩后才开始对打，避免冷加载时遮罩下已经开打；开局不显示「再战一局」；战场页去掉纵向滚动条。仍只改预览，不改正式页。
 
 # Development Log
 

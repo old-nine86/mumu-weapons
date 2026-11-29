@@ -119,7 +119,13 @@
   function loadImage(src) {
     return new Promise((resolve) => {
       const img = new Image();
-      img.onload = () => resolve(img);
+      img.onload = () => {
+        if (typeof img.decode === 'function') {
+          img.decode().then(() => resolve(img)).catch(() => resolve(img));
+        } else {
+          resolve(img);
+        }
+      };
       img.onerror = () => resolve(img);
       img.src = src;
     });
@@ -552,13 +558,16 @@
 
   function loop(b, now) {
     if (!b.running) return;
-    const dt = Math.min(0.033, (now - b.last) / 1000);
+    const dt = b.live ? Math.min(0.033, (now - b.last) / 1000) : 0;
     b.last = now;
-    b.time += dt;
+    if (b.live) b.time += dt;
     const p = b.player;
     const e = b.enemy;
 
-    if (!b.over) {
+    if (!b.live) {
+      p.vx = 0;
+      e.vx = 0;
+    } else if (!b.over) {
       controlPlayer(p, dt);
       controlAI(e, p, dt);
     } else {
@@ -648,7 +657,7 @@
     }
 
     updateHud(b);
-    raf = requestAnimationFrame((t) => loop(b, t));
+    if (b.live) raf = requestAnimationFrame((t) => loop(b, t));
   }
 
   async function startBattle(player, enemy) {
@@ -657,6 +666,7 @@
     $('#select-screen').hidden = true;
     $('#select-screen').classList.remove('is-active');
     $('#battle-screen').hidden = false;
+    document.body.classList.add('is-battling');
     $('#result').hidden = true;
     $('#btn-retry').hidden = true;
     resetHud(player, enemy);
@@ -674,6 +684,7 @@
     ctx.imageSmoothingEnabled = true;
     const b = {
       running: true,
+      live: false,
       over: false,
       last: performance.now(),
       time: 0,
@@ -691,7 +702,14 @@
     raf = requestAnimationFrame((t) => {
       b.last = t;
       loop(b, t);
-      if (gen === battleGen) $('#loading').hidden = true;
+      if (gen !== battleGen || battle !== b) return;
+      $('#loading').hidden = true;
+      raf = requestAnimationFrame((t2) => {
+        if (gen !== battleGen || battle !== b) return;
+        b.last = t2;
+        b.live = true;
+        loop(b, t2);
+      });
     });
   }
 
@@ -711,6 +729,7 @@
     $('#result').hidden = true;
     $('#select-screen').hidden = false;
     $('#select-screen').classList.add('is-active');
+    document.body.classList.remove('is-battling');
   }
 
   function enterWith(enemy) {
