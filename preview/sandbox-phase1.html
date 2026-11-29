@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#132331">
+    <title>沐沐积木武器库 · 第一期沙盒预览</title>
+    <link rel="stylesheet" href="sandbox-phase1/style.css">
+  </head>
+  <body>
+    <header>
+      <a href="v2-sandbox.html">← 返回沙盒介绍</a>
+      <b>沐沐积木世界 · 第一期预览</b>
+      <button id="new-world">重新生成世界</button>
+    </header>
+    <main>
+      <section class="stage">
+        <canvas id="world" aria-label="积木沙盒游戏画面"></canvas>
+        <section class="character-select" id="character-select" hidden aria-label="选择角色">
+          <div class="character-select-panel">
+            <div class="character-select-heading">
+              <div><b>选择你的角色</b><span>选择后进入积木世界，角色会保存在本期存档中。</span></div>
+              <button id="close-character-select" hidden>返回世界</button>
+            </div>
+            <div class="character-grid" id="character-grid"></div>
+          </div>
+        </section>
+        <div class="overlay" id="toast" hidden></div>
+        <div class="touch">
+          <button data-key="a">◀</button>
+          <button data-key="w">跳</button>
+          <button data-key="d">▶</button>
+          <button id="touch-mine">⛏ 挖</button>
+          <button id="touch-place">▣ 放</button>
+          <button id="touch-hit">⚔ 打</button>
+        </div>
+      </section>
+      <section class="hud">
+        <div class="character-badge" id="character-badge" hidden>
+          <img id="character-avatar" alt="所选角色官方头像">
+          <div><b id="character-name"></b><span id="character-mbti"></span></div>
+          <button id="change-character">更换角色</button>
+        </div>
+        <div id="stats"></div>
+        <div class="hotbar" id="hotbar"></div>
+        <div class="actions">
+          <button id="bag-toggle">背包 / 合成</button>
+          <button id="save-world">立即存档</button>
+          <span>移动 A/D 或 ←/→ · 跳跃 Space/W · 挖掘 鼠标左键 · 放置 右键 · 攻击 F</span>
+        </div>
+      </section>
+      <section class="panel" id="inventory" hidden>
+        <div class="panel-title">
+          <b>背包与合成</b>
+          <button id="close-panel">收起</button>
+        </div>
+        <div id="materials"></div>
+        <div class="arsenal-heading"><b>官网武器库</b><span>点击装备 · 数字键 1–9 切换快栏</span></div>
+        <div class="arsenal" id="arsenal"></div>
+        <div class="recipes" id="recipes"></div>
+        <p>鼠标指向方块，左键长按挖掘；选中材料后右键放置。火把可照亮深处。</p>
+      </section>
+      <p class="note">独立玩法实验：此预览使用单独存档，不会读取或改动线上沙盒进度。</p>
+    </main>
+    <script type="module" src="sandbox-phase1/game.js"></script>
+  </body>
+</html>

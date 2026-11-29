@@ -1,0 +1,123 @@
+{
+  "usage": "复制对应类型的对象，填完整后追加到 task-queue.json 的 tasks 数组。本文件只是模板，不要把未填写的示例当作已派发或进行中的任务。",
+  "common_rules": {
+    "initial_status": "queued",
+    "lease_auto_expires": false,
+    "worker_done_means": "awaiting_review",
+    "complete_means": "accepted by 木木的武器库",
+    "acceptance_is_not_publish_approval": true
+  },
+  "templates": {
+    "language": {
+      "id": "task-YYYYMMDD-001",
+      "executor": "local-language-worker",
+      "executor_id": "5ffea3df-835b-471f-a90f-2b3a6c356ff4",
+      "executor_name": "本地模型工具人",
+      "type": "analysis | copy | prompt | other-non-programming-thinking",
+      "priority": 10,
+      "depends_on": [],
+      "input": {
+        "goal": "",
+        "context": "",
+        "constraints": [],
+        "source_paths": []
+      },
+      "output_path": "agents/results/<task-id>/",
+      "acceptance_criteria": [
+        "输出满足目标且未改代码",
+        "未触碰线上站点、密钥或数据库"
+      ],
+      "status": "queued",
+      "resource_holder": null,
+      "lease_auto_expires": false,
+      "lease_note": "占用台式机共享运行时时，租约不自动过期、不自动释放。须收到明确完成或停止并确认资源释放后，才能派发下一条本地语言或图像任务。",
+      "blocked_reason": null,
+      "review_notes": null,
+      "created_at": "",
+      "dispatched_at": null,
+      "running_at": null,
+      "awaiting_review_at": null,
+      "resource_release_confirmed_at": null,
+      "reviewed_at": null
+    },
+    "image": {
+      "id": "task-YYYYMMDD-002",
+      "executor": "local-image-workshop",
+      "executor_id": "22283322-5fd2-499e-abdf-858a3ee9298c",
+      "executor_name": "本地影像工坊",
+      "type": "image-generate | image-edit",
+      "priority": 20,
+      "depends_on": [],
+      "input": {
+        "purpose": "必须写明这张图的具体用途，例如预览审核橱窗成品图",
+        "reference_materials": [
+          "必须给出参考图路径或附件；若确无参考，须显式写明允许纯生成"
+        ],
+        "aspect_ratio": "必须写比例，例如 3:4",
+        "resolution_px": {
+          "width": null,
+          "height": null,
+          "note": "必须填写准确像素，例如 2560 和 3840。可按用途在约 4K 范围内选择，但不能只写 4K。"
+        },
+        "fidelity_requirements": "必须写保真要求，例如保留原武器结构、零件和颜色，只替换背景为粉蓝橱窗",
+        "prompt": "",
+        "do_not_failover_to_cloud": true
+      },
+      "output_path": "agents/results/<task-id>/",
+      "acceptance_criteria": [
+        "输出图像比例与指定像素分辨率一致",
+        "满足保真要求，对照参考素材可验收",
+        "失败时未擅自改走云端"
+      ],
+      "status": "queued",
+      "resource_holder": null,
+      "lease_auto_expires": false,
+      "lease_note": "图像任务完成后，计算资源释放与验收状态分离：确认工坊已停止并释放台式机后，资源可交给下一个本地任务；本任务仍为 awaiting_review，直到主助手验收为 accepted。租约不自动过期。",
+      "blocked_reason": null,
+      "review_notes": null,
+      "created_at": "",
+      "dispatched_at": null,
+      "running_at": null,
+      "awaiting_review_at": null,
+      "resource_release_confirmed_at": null,
+      "reviewed_at": null
+    },
+    "programming": {
+      "id": "task-YYYYMMDD-003",
+      "executor": "codex-worker",
+      "executor_id": "6173201c-1aa6-4c17-98b2-5e126d38bfe1",
+      "executor_name": "Codex工具人",
+      "executor_voice_name": "CodeTask",
+      "type": "programming",
+      "priority": 10,
+      "depends_on": [],
+      "input": {
+        "goal": "",
+        "scope_paths": [],
+        "constraints": [
+          "只做编程任务",
+          "不改线上站点，除非用户另有明确批准",
+          "不碰密钥与数据库"
+        ]
+      },
+      "output_path": "agents/results/<task-id>/",
+      "acceptance_criteria": [
+        "只改动约定范围内的代码或相关测试",
+        "未做文案、分析或生图",
+        "未触碰密钥，未擅自发布"
+      ],
+      "status": "queued",
+      "resource_holder": null,
+      "lease_auto_expires": false,
+      "lease_note": "CodeTask/Codex工具人通常不持有台式机本地模型共享运行时。若未来发现它会争用同一资源，先标 blocked 并报告，不要假定可并行。租约同样不自动过期。",
+      "blocked_reason": null,
+      "review_notes": null,
+      "created_at": "",
+      "dispatched_at": null,
+      "running_at": null,
+      "awaiting_review_at": null,
+      "resource_release_confirmed_at": null,
+      "reviewed_at": null
+    }
+  }
+}

@@ -117,7 +117,32 @@ The site should feel like a polished toy product experience: soft, cute, high qu
 
 ## Near-Term Roadmap
 
-The V2 preview family under `preview/` is the current art and interaction track. It is unpublished. Do not replace live `index.html`, `en/`, `admin.html`, or `game.html` until the owner explicitly asks to publish.
+The V2 preview family under `preview/` is the current art and interaction track. Do not replace live `index.html`, `en/`, `admin.html`, or `game.html` until the owner explicitly asks to publish those live pages. On 2026-11-29 the owner asked to submit and put online what is actually ready: the playable sandbox phase 1 is committed as `preview/sandbox-phase1.html` only. It does not replace `game.html`. Star Ranger (ENFP) is idle-only in that preview. `preview/v2-admin-extra-rpcs.sql` was reviewed read-only the same day and is still not applied. Vision is not deployed. Commerce URLs remain empty and inactive.
+
+### Next Phase: Multi-channel Finished-Image Processing (2026-11-21 later, unpublished)
+
+- Preview review studio now exposes Auto, Cloud image API, Local Image Workshop (desktop ComfyUI gateway; review-only), and two reserved third-party API slots. Auto uses the first available non-paid channel and never silently spends an unconfirmed paid channel. Built-in GenerateImage remains an offline experiment only, not a production site channel.
+- Local workshop stays default-off: no probe unless a loopback/LAN/https allowlisted gateway is configured, and public upload origins cannot reach the desktop. The real ComfyUI/workshop bot session is not connected yet.
+- Updated local verification: 90 Node regressions + 20 in-memory PostgreSQL checks; 31 Deno core tests repeated. `liveEnabled` remains false. See `docs/PROCESS_WEAPON.md`.
+
+### Next Phase: Single Finished-Image API (2026-11-21, highest priority, unpublished)
+
+- User superseded the mask-pasteback generation direction: one `process-weapon` endpoint edits the original into a finished pastel cabinet candidate. No generation password; server-issued short-lived per-weapon receipts, atomic daily/attempt caps, retry request-ID/predecessor guards and uncertain-charge lockout.
+- The preview studio now automatically processes a valid pending receipt, shows original/result and failure/cost-confirmed retry. `liveEnabled=false`; old anonymous upload has no trusted issuer yet and explicitly does NOT launch paid generation. Issuer helper exists server-side, but ownership verification integration and post-review publication adapter remain gates, not implemented production services.
+- Single-call editing may remove the floor more completely but may redraw parts. `fidelityVerified=false`; manual review remains mandatory before public assets/weapon approval. One built-in subscription-only photo experiment produced a better-looking opaque cabinet image, NOT a production API pass.
+- New SQL is a separate unapplied draft. No deployment/secrets/DB/commit/push, no live index/admin/game/en changes. 75 Node regressions + 19 in-memory PostgreSQL checks and 17 repeated Deno core tests passed; production model/Storage/concurrency, JPEG EXIF/rotation and true browser visual checks remain unverified. See `docs/PROCESS_WEAPON.md`.
+
+### Previous Direction: Mask + Original RGB (2026-11-17, retained historical implementation)
+
+
+Release baseline: 2026-11-10 cutout cleanup `52fe69f` and preview polish `f0e31a8` were published. Subsequent browser auto-cutout work is unpublished. The 2026-11-17 AI direction below is also local-only and not deployed.
+
+- Players submit the original photo, name and description; browser cutout remains attribute estimation/fallback, never the final public artwork.
+- Historical stage one (superseded as the main generation path on 11/21) was owner-triggered only: server-verified review key, durable bounded attempts, AI segmentation mask + independently generated empty macaron cabinet + deterministic original-photo RGB composite. No character-held main image, frontend provider keys, or anonymous paid generation.
+- `preview/v2-ai-review.html` supplies an explicitly offline demo and a default-disabled real adapter. Human original/result comparison, failure reasons, extra-cost-confirmed retry/rework, and image acceptance before separate weapon approval.
+- `docs/ai-refinement-setup.sql` is a pending proposal, NOT applied: private raw originals/candidates, read-only public accepted assets, service-only task RPCs, atomic daily/weapon limits. New upload preview fails closed until private-original storage is approved/configured. Photo processing copies still use the legacy public bucket; full pending-photo privacy is not claimed.
+- Independent hardening now has 43 Node tests, 29 repeated core tests on local Deno plus 2 loopback HTTP tests, and 10 in-memory PGlite/Postgres SQL/role/RLS tests passing. Source fingerprints, immutable state guards, original/candidate signature refresh, resumable upload receipts, explicit uncertain insert conflicts, bounded anonymous private-original slots and operator-only reconciliation are implemented. Production multi-connection locking, Supabase Storage/platform behavior, Edge limits, exact model/account support, image fidelity and mobile/browser visuals remain staging gates. See `docs/AI_REFINEMENT.md`.
+- Owner approval is required before SQL, secrets/model configuration, storage changes, deployment or any paid photo trial. Automatic player queue is phase two, not implemented; it needs server-side identity/quota, signed uploads, durable workers/checkpoints and explicit spend policy.
 
 ### Next Phase: V2 Preview Polish (high priority)
 
@@ -134,7 +159,7 @@ Goal: land the unfinished admin capabilities that now exist as a preview: dashbo
 - After the owner agrees, apply `preview/v2-admin-extra-rpcs.sql` in the Supabase SQL editor so forum hide/unhide, quota writes, dashboard counts, and history work on real data.
 - Keep wiring the preview admin against existing review capabilities for pending weapons, approved weapons, and promotion proofs.
 - Do not replace live `admin.html` until the owner asks to publish.
-- The AI refinement workbench stays on live `admin.html` for now and is not a high-priority port.
+- The legacy AI workbench remains untouched on live `admin.html`; new safe refinement is isolated in `preview/v2-ai-review.html` and is now the priority. Do not publish the legacy browser-key flow as the new cloud workflow.
 
 ### Next Phase: Upload And Forum Preview Ready For Cutover (high priority, preview only)
 
@@ -229,3 +254,16 @@ Goal: strengthen community ownership and abuse controls as uploads and forum act
 - Do not expose private keys, database passwords, or admin review keys in public docs.
 - Every meaningful phase should update `DEVELOPMENT_LOG.md`.
 - Every released change should be committed and pushed to `main`.
+
+
+## Local Multi-Agent Coordination (docs only, unpublished)
+
+Manual coordination notes and an empty task queue live under `agents/`. The site assistant 「木木的武器库」 is the only dispatcher, result collector, and acceptor. These files are not a scheduler, cross-process lock, or background daemon.
+
+- `agents/README.md`: operating rules, mutex, statuses, and authorization boundaries.
+- `agents/task-queue.json`: queue and desktop shared-resource state. Newly created queues start empty.
+- `agents/task-template.json`: copyable task fields; do not enqueue unfilled templates as live work.
+
+The local language worker and the local image workshop must be serialized on the owner's desktop by the assistant: language tasks first, no preemption, and the next desktop task starts only after an explicit completed/stopped signal plus confirmed resource release. Unknown, disconnected, or external debugging is not idle. Leases never auto-expire. Image compute release is separate from acceptance. Assistant acceptance is not approval to publish.
+
+Do not change the live site, secrets, or database from these docs alone, and do not start local models or contact the workers just because this directory exists.

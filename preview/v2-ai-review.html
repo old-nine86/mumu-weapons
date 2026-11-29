@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>站长成品图工作室 · 未发布</title><link rel="stylesheet" href="v2-ai-review.css"></head>
+<body><a class="skip-link" href="#items">跳到作品与成品图</a><header><a href="v2-admin.html">← 站长后仓</a><a href="index.html">全部未上线预览</a><span>多通道预览 · 未上线</span></header><main>
+<section class="hero"><span class="badge">MACARON PHOTO STUDIO</span><h1>交来原照，<em>收获一张橱窗成品图。</em></h1><p>可自动选用当前能跑的通道，或由站长手动指定：云端图像API、本机「本地影像工坊」，以及以后可接入的其他图像API。自动模式会先用无需额外付费确认的通道；不会在未确认时改走付费通道，也不会把内置试验生图接到网站。</p></section>
+<section class="panel"><h2>自动处理，人工决定公开</h2><p>不需要填写生成口令。真实处理默认关闭，回执签发和本地网关都尚未接通；未配置的通道会显示不可用原因，不假装本地工坊已连上。公网上传不能访问台式机，本地通道只给站长本机或局域网审核预留。</p><p><strong>离线演示只有程序绘制的色块，不是真 AI，也不是本地工坊实图，不联网、不计费。</strong></p>
+<fieldset id="channelPicker"><legend>处理通道</legend>
+<label><input type="radio" name="channel" value="auto" checked> 自动（能跑用哪个；不自动花费未确认的付费通道）</label>
+<label><input type="radio" name="channel" value="cloud-images"> 云端图像API</label>
+<label><input type="radio" name="channel" value="local-workshop"> 本地影像工坊</label>
+<label><input type="radio" name="channel" value="custom-1"> 其他图像API 1</label>
+<label><input type="radio" name="channel" value="custom-2"> 其他图像API 2</label></fieldset>
+<ul id="channelStatus"></ul>
+<div class="actions"><button id="demo" type="button">模拟作品进入待审</button><button id="leave" type="button" class="ghost">清空本页演示</button></div>
+<label><input id="failure" type="checkbox">离线演示：下一次请求被拒绝</label>
+<label><input id="timeout" type="checkbox">离线演示：下一次云端计费状态未知</label>
+<label><input id="localAvailable" type="checkbox">离线演示：模拟本地影像工坊可达（仍不是真生成）</label>
+<p id="status" role="status" aria-live="polite">真实处理默认关闭；原照不会被覆盖。</p></section>
+<section id="items" tabindex="-1" aria-label="原照与待审核成品图"></section>
+<p class="footnote">生成成功仍须对照原照人工审核后才可公开。本地通道默认关闭，未配置就不探测台式机。候选图私有、短期可看。此页不能代表生产云端API或本地工坊已接通。</p>
+</main><script src="../supabase-config.js?v=3"></script><script type="module" src="v2-ai-review.mjs"></script></body></html>

@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "timezone": "Asia/Shanghai",
+  "updated_at": "2026-11-21T11:25:23+08:00",
+  "coordinator": {
+    "name": "木木的武器库",
+    "responsibilities": [
+      "dispatch_tasks",
+      "collect_results",
+      "accept_or_return_for_rework"
+    ],
+    "notes": "唯一派发、收结果和验收的协调方。本文件需由主助手手工更新，不是调度程序、跨进程锁或后台守护。"
+  },
+  "limitations": {
+    "is_scheduler_process": false,
+    "is_cross_process_lock": false,
+    "is_background_daemon": false,
+    "coordination": "manual_by_coordinator",
+    "lease_auto_expires": false
+  },
+  "authorization_boundaries": [
+    "不改动线上站点",
+    "不碰密钥、凭证或秘密文件",
+    "不改数据库、不应用未批准 SQL、不部署",
+    "不超量重复重做，不隐藏付费",
+    "遇阻向用户报告，不擅自换通道",
+    "主助手验收不等于批准发布"
+  ],
+  "desktop_shared_resource": {
+    "id": "user-desktop-local-model-runtime",
+    "machine_id": "fa21a167-8aaf-4602-8f96-29d39d19d3ec",
+    "contending_executors": [
+      "local-language-worker",
+      "local-image-workshop"
+    ],
+    "status": "unknown",
+    "busy_reason": "external_busy",
+    "holder_executor": null,
+    "holder_task_id": null,
+    "lease_auto_expires": false,
+    "lease_released_at": null,
+    "release_rule": "租约绝不自动过期或自动释放。只有主助手收到前一个任务明确的完成或停止信号，并且确认原持有者已释放资源后，才能派发下一条占用台式机的任务。status=unknown、断线、失联或 busy_reason=external_busy 都不视为空闲。",
+    "notes": "建立本队列时，用户正在调试本地影像工坊，尚未通知就绪。不得自动发起图像生成，也不得把台式机假定为空闲。"
+  },
+  "executors": [
+    {
+      "key": "local-language-worker",
+      "name": "本地模型工具人",
+      "id": "5ffea3df-835b-471f-a90f-2b3a6c356ff4",
+      "voice_name": null,
+      "accepts": [
+        "analysis",
+        "copy",
+        "prompt",
+        "other-non-programming-thinking"
+      ],
+      "rejects": [
+        "programming",
+        "image-generate",
+        "image-edit"
+      ],
+      "uses_desktop_shared_resource": true
+    },
+    {
+      "key": "local-image-workshop",
+      "name": "本地影像工坊",
+      "id": "22283322-5fd2-499e-abdf-858a3ee9298c",
+      "voice_name": null,
+      "accepts": [
+        "image-generate",
+        "image-edit"
+      ],
+      "rejects": [
+        "programming",
+        "analysis",
+        "copy",
+        "prompt"
+      ],
+      "uses_desktop_shared_resource": true,
+      "ready": false,
+      "ready_note": "用户正在调试，尚未通知就绪。在用户明确说可以开始之前，不要派发图像任务，失败时也不擅自切云端。"
+    },
+    {
+      "key": "codex-worker",
+      "name": "Codex工具人",
+      "id": "6173201c-1aa6-4c17-98b2-5e126d38bfe1",
+      "voice_name": "CodeTask",
+      "voice_name_note": "用户口述中的 CodeTask 按已有确证映射为此执行方，不要另造一个机器人。",
+      "accepts": [
+        "programming"
+      ],
+      "rejects": [
+        "analysis",
+        "copy",
+        "prompt",
+        "image-generate",
+        "image-edit"
+      ],
+      "uses_desktop_shared_resource": false,
+      "quota": "limited"
+    }
+  ],
+  "status_definitions": {
+    "queued": "已入队，尚未向执行方发出",
+    "dispatched": "主助手已发出请求，尚未确认执行方开始工作",
+    "running": "执行方已确认开始；本地语言或图像任务此时必须登记为资源持有者",
+    "awaiting_review": "执行方已反馈结果，等待主助手验收。对图像任务，计算资源释放与验收状态分离，进入本状态时应已确认或同时确认资源已释放",
+    "accepted": "主助手验收通过，这是唯一的任务完成状态；不等于批准发布",
+    "rework": "验收不达标，退回重做；仍须遵守互斥和队列顺序",
+    "blocked": "因授权、资源未知或占用、缺必填项、执行方未就绪等无法继续，须记录原因并报告"
+  },
+  "task_field_requirements": [
+    "id",
+    "executor",
+    "executor_id",
+    "type",
+    "priority",
+    "depends_on",
+    "input",
+    "output_path",
+    "acceptance_criteria",
+    "status",
+    "resource_holder",
+    "lease_auto_expires",
+    "lease_note"
+  ],
+  "tasks": []
+}

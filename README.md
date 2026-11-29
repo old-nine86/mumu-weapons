@@ -9,6 +9,7 @@
 - 后台管理：`admin.html`
 - 项目总计划：`PROJECT.md`
 - 开发日志：`DEVELOPMENT_LOG.md`
+- 多 Agent 协作说明（本地文档，人工协调，非自动调度）：`agents/README.md`
 - Supabase 设置说明：`SUPABASE_SETUP.md`
 
 ## 线上地址
@@ -23,6 +24,7 @@
 - `promotion/`：推广用素材、短视频素材、二维码和脚本
 - `scripts/`：本地工具脚本，例如抠图工具
 - `en/`：英文网站
+- `agents/`：主助手派发与验收用的协调说明、任务模板和任务队列（人工协调，不是调度程序）
 
 ## 继续开发时先看
 

@@ -28,7 +28,7 @@
     <div class="stats-bar">
       <span class="stat-pill"><i aria-hidden="true">📷</i>平放入橱</span>
       <span class="stat-pill"><i aria-hidden="true">🧸</i>先审核再亮相</span>
-      <span class="stat-pill"><i aria-hidden="true">✨</i>站长统一抠图</span>
+      <span class="stat-pill"><i aria-hidden="true">✨</i>原图待审</span>
     </div>
   </div>
 </header>
@@ -38,12 +38,12 @@
   <div class="page-frame">
     <img src="../assets/hero-brick-playground.png" alt="积木武器在马卡龙色玩具桌上陈列" width="1600" height="900" fetchpriority="high">
     <span class="page-tag">玩具店前台 · 上传橱窗</span>
-    <span class="page-badge"><b>先审核</b><span>再统一抠图上架</span></span>
+    <span class="page-badge"><b>原图待审</b><span>审核通过再上架</span></span>
   </div>
   <div class="wrap page-head">
     <div>
       <h1>把你的武器，<em>放进明亮橱窗</em>。</h1>
-      <p class="page-lede">选一张平放拍摄的积木武器照片，填好名字和介绍。提交后会进入站长审核；抠图、卡面和展示图都由站长统一处理，避免前台误抠缺块。</p>
+      <p class="page-lede">选一张平放拍摄的积木武器照片，会保留原图，并辅助估算种类、积木数、攻击、防御和暴击。填好名字和介绍就能提交，公开前仍要站长审核。</p>
     </div>
     <div class="page-actions">
       <a class="btn btn-ghost" href="v2-home.html#shelf">先去逛橱窗</a>
@@ -59,9 +59,9 @@
 </div>
 
 <div class="steps">
-  <div class="step-card"><b>① 选图</b><p>平放、浅色背景、光线均匀，武器尽量占满画面。</p></div>
-  <div class="step-card"><b>② 填写资料</b><p>写下武器名、创作者、类型、技能和介绍。英文可由站长补全。</p></div>
-  <div class="step-card"><b>③ 等待审核</b><p>通过后才会出现在公开橱窗；推广证明可换额外名额。</p></div>
+  <div class="step-card"><b>① 选图</b><p>平放、背景干净（纯色桌面或纯色布最好），武器尽量占满画面。背景处理由站长审核时按需进行。</p></div>
+  <div class="step-card"><b>② 看属性</b><p>种类、积木数、攻击、防御、暴击会自动估算；种类不对可以手动改。</p></div>
+  <div class="step-card"><b>③ 等待审核</b><p>填好名字和介绍提交。审核通过后才会出现在公开橱窗；推广证明可换额外名额。</p></div>
 </div>
 
 <section class="upload-layout">
@@ -82,13 +82,28 @@
         </div>
         <div class="preview-pane" id="previewPane">
           <div class="preview-pair">
-            <div class="preview-tile"><span class="lab">原图</span><img id="imgOriginal" alt="原图预览"></div>
-            <div class="preview-tile"><span class="lab">提交图</span><img id="imgSubmit" alt="提交预览"></div>
+            <div class="preview-tile is-photo"><span class="lab">原图</span><img id="imgOriginal" alt="原图预览"></div>
+            <div class="preview-tile is-cutout"><span class="lab" id="cutoutLabel">原图待审</span><img id="imgSubmit" alt="提交原图预览"></div>
           </div>
-          <div class="review-note">提交后会进入站长审核。抠图、卡面和展示图都由站长统一处理，避免前台误抠缺块。</div>
+          <div class="review-note" id="reviewNote">原图完整保留，浏览器去背景只辅助估算属性。AI 精修由站长按需开启，公开前人工审核。</div>
           <button type="button" class="btn btn-ghost btn-compact" id="clearBtn">换一张</button>
         </div>
       </label>
+      <section class="stat-board" id="statBoard" aria-live="polite" hidden>
+        <div class="stat-board-head">
+          <b>自动估算属性</b>
+          <span class="stat-conf" id="statConf">识别中…</span>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-cell is-type"><span class="k">种类</span><span class="v" id="statType">—</span></div>
+          <div class="stat-cell is-piece"><span class="k">积木数</span><span class="v" id="statPieces">—</span></div>
+          <div class="stat-cell is-atk"><span class="k">攻击</span><span class="v" id="statAtk">—</span></div>
+          <div class="stat-cell is-def"><span class="k">防御</span><span class="v" id="statDef">—</span></div>
+          <div class="stat-cell is-crit"><span class="k">暴击</span><span class="v" id="statCrit">—</span></div>
+          <div class="stat-cell is-rarity"><span class="k">收藏等级</span><span class="v" id="statRarity">—</span></div>
+        </div>
+        <p class="stat-foot" id="statFoot">数字按照片里武器的大小、颜色和形状估算，审核时站长可能会微调。</p>
+      </section>
     </div>
 
     <div class="upload-right">
@@ -113,18 +128,19 @@
         <button class="btn btn-yellow" type="button" id="submitBtn" disabled>提交审核</button>
         <button class="btn btn-pink" type="button" id="promoBtn">提交推广证明</button>
       </div>
-      <div class="status-toast" id="status">请选一张平放拍摄的照片。提交后会先进入审核。</div>
+      <div class="status-toast" id="status" role="status" aria-live="polite">请选一张平放拍摄的照片。选好后估算属性，原图提交待审；AI 精修不会自动计费。</div>
     </div>
   </div>
 </section>
-</main>
+<p id="processingStatus" role="status" aria-live="polite">新成品图处理尚未开启；生成后仍须站长审核才公开。</p></main>
 
 <footer class="footer-mini">
-  <span>V2 上传小样 · noindex · 抠图由站长统一完成</span>
+  <span>失败后保持本页可继续同一件；清空或重新选图会开始新提交。未确认成功的记录由站长按参考号核对。</span><span>V2 上传小样 · noindex · 原图待审，公开前审核</span>
   <span><a href="v2-home.html">首页</a> · <a href="v2-forum.html">论坛</a> · <a href="../index.html">线上站</a></span>
 </footer>
 
 <script src="../supabase-config.js?v=3"></script>
-<script src="v2-upload.js"></script>
-</body>
+<script src="../weapon-autocutout.js?v=1"></script>
+<script src="v2-upload.js?v=2"></script>
+<script type="module" src="process-upload.mjs"></script></body>
 </html>

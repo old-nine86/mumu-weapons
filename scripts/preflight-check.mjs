@@ -16,9 +16,25 @@ const sandboxModules = [
   'game/combat.mjs',
   'game/ui.mjs',
 ];
+const refinementModules = [
+  'preview/v2-upload.js', 'preview/v2-admin.js', 'preview/v2-ai-review.mjs',
+  'preview/refinement-demo.mjs', 'preview/ai-refinement-config.mjs',
+  'preview/process-client.mjs', 'preview/process-demo.mjs', 'preview/process-upload.mjs',
+  'supabase/functions/process-weapon/core.mjs', 'supabase/functions/process-weapon/provider.mjs',
+  'supabase/functions/process-weapon/runtime.mjs', 'supabase/functions/process-weapon/receipts.mjs',
+  'supabase/functions/process-weapon/channels.mjs',
+  'supabase/functions/refine-weapon/core.mjs', 'supabase/functions/refine-weapon/pixels.mjs',
+  'supabase/functions/refine-weapon/png.mjs', 'supabase/functions/refine-weapon/provider.mjs',
+  'supabase/functions/refine-weapon/runtime.mjs',
+];
 const sandboxTests = [
   'tests/sandbox-core.test.mjs',
   'tests/sandbox-runtime.test.mjs',
+  'tests/refinement.test.mjs',
+  'tests/refinement-upload.test.mjs',
+  'tests/refinement-ui.test.mjs',
+  'tests/process-weapon.test.mjs',
+  'tests/process-channels.test.mjs',
 ];
 
 function read(file) {
@@ -159,7 +175,7 @@ for (let i = 1; i <= 11; i += 1) {
   }
 }
 
-for (const file of sandboxModules) {
+for (const file of [...sandboxModules, ...refinementModules]) {
   try {
     execFileSync(process.execPath, ['--check', path.join(root, file)], { encoding: 'utf8' });
   } catch (error) {
@@ -173,7 +189,7 @@ try {
     encoding: 'utf8',
   });
 } catch (error) {
-  fail(`sandbox core tests failed: ${error.stdout || error.stderr || error.message}`);
+  fail(`offline project tests failed: ${error.stdout || error.stderr || error.message}`);
 }
 
 if (warnings.length) {

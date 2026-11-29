@@ -416,8 +416,8 @@
           '<div class="line">' + escapeHTML(item.description || '等待补全资料') + '</div>' +
           '<div class="line">技能：' + escapeHTML(item.skill || '待生成') + ' · ' + escapeHTML(item.piece_count || 0) + ' 颗 · 战力 ' + escapeHTML(item.ai_power || 100) + '</div>' +
           (kind === 'pending' ? '<div class="line">推广证明：' + escapeHTML(item.share_proof || '无') + '</div>' : '') +
-          '<div class="ai-note">AI 精修 / 抠图 / 批量重做橱窗仍在线上后台：' +
-            '<a href="../admin.html" target="_blank" rel="noopener">打开 admin.html 工作台</a>。本小样只做审核与资料编辑。</div>' +
+          '<div class="ai-note">原图与 AI 候选图需站长确认：' +
+            '<a href="v2-ai-review.html" target="_blank" rel="noopener">打开成品图工作室预览</a>（默认关闭，可离线演练）。</div>' +
           '<details class="details-box" ' + (kind === 'pending' ? 'open' : '') + '><summary>资料编辑（中英双语）</summary><div class="body">' +
             editorHTML(item) +
             (kind === 'pending' ? '<textarea class="note-box" data-note placeholder="审核备注，可不填"></textarea>' : '') +

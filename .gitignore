@@ -1,3 +1,9 @@
 .DS_Store
 promotion/video-assets/day1-frames/
 promotion/video-assets/day2-frames/
+
+# Local-only validation runtimes and package cache (no global installation).
+/.local-tools/
+
+# Local playtest transfer zips for sandbox-phase1; keep on disk, do not commit.
+preview/sandbox-phase1/_boxpack/
