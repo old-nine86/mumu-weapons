@@ -32,14 +32,14 @@ const characterRoster = [
   ['烈阳舞者','ESFP','表演者','#e67e22','#f39c12','#d35400','sword']
 ].map(([name, mbti, title, primary, secondary, accent, weaponPref]) => ({
   name, mbti, title, primary, secondary, accent, weaponPref,
-  avatar: `../../assets/characters/${mbti.toLowerCase()}-avatar.webp`
+  avatar: `../assets/characters/${mbti.toLowerCase()}-avatar.webp`
 }));
 const officialWeapons = [
   ['键刃黄金圣剑','sword'], ['大十字剑','sword'], ['三叉戟','spear'], ['菱形光刃','sword'],
   ['突击步枪','gun'], ['核子武器','gun'], ['闪电长矛','spear'], ['暗影之刃','sword'],
   ['等离子炮','gun'], ['彩虹光剑','sword'], ['机关弩','gun']
 ].map(([name, type], i) => ({ id: `weapon${i + 1}`, name, type,
-  src: `../../assets/weapon-showcases/weapon-${String(i + 1).padStart(2, '0')}.webp` }));
+  src: `../assets/weapon-showcases/weapon-${String(i + 1).padStart(2, '0')}.webp` }));
 const artBase = 'sandbox-phase1/art/cropped/';
 const artImages = {};
 const actionFrames = {
