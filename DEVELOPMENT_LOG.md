@@ -18,6 +18,7 @@ This log records the long-running development history for Mumu Brick Weapons. Ne
 - 未应用、不上线：`preview/v2-admin-extra-rpcs.sql`（当日只读审查为只追加函数、不覆盖现有审核 RPC，但会扩大审核口令可写范围且无限速，暂不应用到生产库）、`docs/process-weapon-setup.sql`、`docs/ai-refinement-setup.sql`。`liveEnabled` 仍为 false。未部署 Edge Function。`commerce-config.js` 仍全部未激活、链接为空。
 - Supabase 当日核查为 ACTIVE_HEALTHY。Vision `analyze-brick-weapon` 未部署，`manualVisionFunction` 仍为空。
 - 推广：第 1–2 天成片已在 `promotion/`，第 3–7 天仅有脚本；`metrics.csv` 无实测。未代发抖音/快手。赞赏码与商品链接仍待站长提供。
+- 随后修沙盒预览重新生成世界：已选角色时按该角色武器偏好恢复官库武器格，不再空成「当前官库武器」且数量为 0。本地核过炎之统帅恢复键刃黄金圣剑、光之咏者恢复三叉戟，名称、数量 1 与武器图都在。仍只改预览 `preview/sandbox-phase1/game.js`，不替换 `game.html`。
 
 下一步：星火游侠补齐动作前不要写成完整九帧接入；角色战场预览重做与英文第二代预览仍在 `preview/` 进行；正式替换线上页、应用 SQL、部署函数、激活商业链接须另行确认。
 

@@ -283,6 +283,9 @@ function fresh() {
   };
   selected = 0;
   equippedWeaponId = null;
+  if (character) {
+    equippedWeaponId = officialWeapons.find(weapon => weapon.type === character.weaponPref)?.id || null;
+  }
   won = false;
   player = {
     x: W * T * 0.5,
