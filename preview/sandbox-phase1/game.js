@@ -46,6 +46,48 @@ const showcaseImages = officialWeapons.map(weapon => {
   image.src = weapon.src;
   return image;
 });
+const showcaseThumbs = officialWeapons.map(() => null);
+
+function cameraY() {
+  // Player min y is h/2. An unclamped camera shows empty sky above tile 0.
+  return Math.max(player.y, SH / 2);
+}
+
+function applyTridentThumb(image, thumb) {
+  if (!image.naturalWidth) return;
+  const side = Math.min(image.naturalWidth, image.naturalHeight);
+  const canvas = document.createElement('canvas');
+  canvas.width = 168;
+  canvas.height = 168;
+  canvas.getContext('2d').drawImage(image, 0, 0, side, side, 0, 0, 168, 168);
+  thumb.src = canvas.toDataURL('image/png');
+}
+
+function showcaseDisplay(index) {
+  const image = showcaseImages[index];
+  // weapon-03 三叉戟 is 576x1856 RGB. object-fit contain in the 84x76 / 34x31
+  // cells turns the full frame into a thin bar. Show a top-square crop of the
+  // existing webp (戟头) instead of replacing the file or changing object-fit.
+  if (index === 2) {
+    if (!showcaseThumbs[2]) {
+      const thumb = new Image();
+      thumb.alt = officialWeapons[2].name;
+      // Transparent pixel so an unloaded img does not show a broken-image icon.
+      thumb.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==';
+      showcaseThumbs[2] = thumb;
+      const onReady = () => {
+        applyTridentThumb(image, thumb);
+        if (document.querySelector('#arsenal')?.dataset.built) refresh();
+      };
+      if (image.complete && image.naturalWidth) onReady();
+      else image.addEventListener('load', onReady);
+    }
+    return showcaseThumbs[2];
+  }
+  if (!image.alt) image.alt = officialWeapons[index].name;
+  return image;
+}
+
 const artBase = 'sandbox-phase1/art/cropped/';
 const artImages = {};
 const actionFrames = {
@@ -475,7 +517,7 @@ function drawBlock(x, y, type, sx, sy) {
 
 function draw() {
   const cx = player.x;
-  const cy = player.y;
+  const cy = cameraY();
   const depth = depthAt(player.x, player.y);
   ctx.fillStyle = depth < 3 ? '#79b9d0' : '#182630';
   ctx.fillRect(0, 0, SW, SH);
@@ -699,7 +741,7 @@ function drawBoss(cx, cy) {
 function targetTile() {
   return {
     x: Math.floor((mouse.x + player.x - SW / 2) / T),
-    y: Math.floor((mouse.y + player.y - SH / 2) / T)
+    y: Math.floor((mouse.y + cameraY() - SH / 2) / T)
   };
 }
 
@@ -1173,11 +1215,17 @@ function refresh() {
     const weapon = isWeaponSlot ? officialWeapons.find(item => item.id === equippedWeaponId) : null;
     const count = isWeaponSlot ? (weapon ? inv[weapon.id] || 0 : 0) : (inv[id === 'platform' ? 'wood' : id] || 0);
     const icon = isWeaponSlot
-      ? (weapon ? `<img src="${weapon.src}" alt="">` : '<i>⚔️</i>')
+      ? (weapon ? '<span class="slot-weapon"></span>' : '<i>⚔️</i>')
       : `<i>${id === 'torch' ? '🔥' : id === 'pick' ? '⛏️' : id === 'sword' ? '⚔️' : id === 'platform' ? '▰' : '🧱'}</i>`;
     const name = weapon?.name || (isWeaponSlot ? '当前官库武器' : itemNames[id]);
     return `<button class="slot ${index === selected ? 'selected' : ''}" data-slot="${index}" title="${name}">${icon}<span>${name}</span><small>${count}</small></button>`;
   }).join('');
+  const equippedIndex = officialWeapons.findIndex(item => item.id === equippedWeaponId);
+  const slotWeapon = document.querySelector('.slot-weapon');
+  if (slotWeapon && equippedIndex >= 0) {
+    const thumb = showcaseDisplay(equippedIndex).cloneNode();
+    slotWeapon.replaceWith(thumb);
+  }
   document.querySelectorAll('[data-slot]').forEach(button => {
     button.onclick = () => {
       selected = +button.dataset.slot;
@@ -1188,16 +1236,29 @@ function refresh() {
     .filter(([, count]) => count > 0)
     .map(([id, count]) => `${itemNames[id] || id} ${count}`)
     .join('　·　') || '背包空空';
-  document.querySelector('#arsenal').innerHTML = officialWeapons.map((weapon, index) => {
-    return `<button class="arsenal-card ${equippedWeaponId === weapon.id ? 'selected' : ''}" data-weapon-id="${weapon.id}" title="${weapon.name}（${weapon.type === 'gun' ? '枪械' : weapon.type === 'spear' ? '长矛' : '剑'}）">` +
-      `<img src="${weapon.src}" alt="${weapon.name}"><b>${weapon.name}</b><small>${weapon.type === 'gun' ? '枪械' : weapon.type === 'spear' ? '长矛' : '剑'}</small></button>`;
-  }).join('');
-  document.querySelectorAll('[data-weapon-id]').forEach(button => button.onclick = () => {
-    equippedWeaponId = button.dataset.weaponId;
-    selected = 8;
-    save();
-    refresh();
-  });
+  const arsenal = document.querySelector('#arsenal');
+  if (!arsenal.dataset.built) {
+    arsenal.innerHTML = officialWeapons.map(weapon => {
+      return `<button class="arsenal-card ${equippedWeaponId === weapon.id ? 'selected' : ''}" data-weapon-id="${weapon.id}" title="${weapon.name}（${weapon.type === 'gun' ? '枪械' : weapon.type === 'spear' ? '长矛' : '剑'}）">` +
+        `<b>${weapon.name}</b><small>${weapon.type === 'gun' ? '枪械' : weapon.type === 'spear' ? '长矛' : '剑'}</small></button>`;
+    }).join('');
+    arsenal.dataset.built = '1';
+    arsenal.querySelectorAll('[data-weapon-id]').forEach(button => button.onclick = () => {
+      equippedWeaponId = button.dataset.weaponId;
+      selected = 8;
+      save();
+      refresh();
+    });
+    officialWeapons.forEach((weapon, index) => {
+      const card = arsenal.querySelector(`[data-weapon-id="${weapon.id}"]`);
+      card.insertBefore(showcaseDisplay(index), card.firstChild);
+    });
+  } else {
+    officialWeapons.forEach(weapon => {
+      const card = arsenal.querySelector(`[data-weapon-id="${weapon.id}"]`);
+      if (card) card.classList.toggle('selected', equippedWeaponId === weapon.id);
+    });
+  }
   document.querySelector('#recipes').innerHTML = recipes.map(recipe => {
     const canCraft = Object.entries(recipe.cost).every(([id, count]) => (inv[id] || 0) >= count);
     const cost = Object.entries(recipe.cost).map(([id, count]) => `${itemNames[id]} ${count}`).join('、');
@@ -1258,14 +1319,14 @@ function mobileAim() {
       const ty = centerY + offset;
       if (tile(tx, ty)) {
         mouse.x = tx * T + T / 2 - player.x + SW / 2;
-        mouse.y = ty * T + T / 2 - player.y + SH / 2;
+        mouse.y = ty * T + T / 2 - cameraY() + SH / 2;
         return;
       }
     }
   }
   const tx = centerX + player.face;
   mouse.x = tx * T + T / 2 - player.x + SW / 2;
-  mouse.y = centerY * T + T / 2 - player.y + SH / 2;
+  mouse.y = centerY * T + T / 2 - cameraY() + SH / 2;
 }
 
 function mobilePlaceAim() {
@@ -1281,7 +1342,7 @@ function mobilePlaceAim() {
         ty * T < player.y + player.h / 2;
       if (tile(tx, ty) || overlapsPlayer) continue;
       mouse.x = tx * T + T / 2 - player.x + SW / 2;
-      mouse.y = ty * T + T / 2 - player.y + SH / 2;
+      mouse.y = ty * T + T / 2 - cameraY() + SH / 2;
       return true;
     }
   }
