@@ -87,6 +87,13 @@
   const MOVE = 300;
   const JUMP = 780;
   const CHAR_H = 176;
+  const ACCEL_GROUND = 2400;
+  const ACCEL_AIR = 1560;
+  const FRICTION_GROUND = 2100;
+  const FRICTION_AIR = 360;
+  const COYOTE_TIME = 0.10;
+  const JUMP_BUFFER = 0.12;
+  const DROP_THROUGH = 0.18;
 
   const $ = (s) => document.querySelector(s);
   const state = { player: null, enemy: null };
@@ -282,7 +289,12 @@
       swing,
       weapon: unit.weapon,
       color: unit.color || unit.primary,
-      damage: isMonster ? unit.damage : (unit.weapon === 'gun' ? 10 : 14)
+      damage: isMonster ? unit.damage : (unit.weapon === 'gun' ? 10 : 14),
+      coyote: COYOTE_TIME,
+      jumpBuffer: 0,
+      jumpHeld: false,
+      onPlatform: false,
+      dropThrough: 0
     };
   }
 
@@ -378,7 +390,60 @@
     { x: 1280, y: 390, w: 240 }
   ];
 
+  function approach(value, target, rate) {
+    if (rate <= 0) return value;
+    if (value < target) return Math.min(target, value + rate);
+    return Math.max(target, value - rate);
+  }
+
+  function applyHorizontal(f, input, dt, maxSpeed) {
+    const cap = maxSpeed == null ? MOVE : maxSpeed;
+    const accel = f.ground ? ACCEL_GROUND : ACCEL_AIR;
+    const friction = f.ground ? FRICTION_GROUND : FRICTION_AIR;
+    if (input !== 0) {
+      f.face = input;
+      if (Math.sign(f.vx) === input && Math.abs(f.vx) > cap) {
+        f.vx = approach(f.vx, input * cap, friction * dt);
+      } else {
+        f.vx = approach(f.vx, input * cap, accel * dt);
+      }
+    } else {
+      f.vx = approach(f.vx, 0, friction * dt);
+    }
+  }
+
+  function startJump(f, speed) {
+    f.vy = -speed;
+    f.ground = false;
+    f.onPlatform = false;
+    f.coyote = 0;
+    f.jumpBuffer = 0;
+  }
+
+  function applyJumpInput(f, jump, down) {
+    const jumpPressed = jump && !f.jumpHeld;
+    f.jumpHeld = jump;
+    if (jumpPressed) f.jumpBuffer = JUMP_BUFFER;
+    if (down && jump && f.onPlatform) {
+      f.dropThrough = DROP_THROUGH;
+      f.ground = false;
+      f.onPlatform = false;
+      f.coyote = 0;
+      f.jumpBuffer = 0;
+      if (f.vy < 80) f.vy = 80;
+      return 'drop';
+    }
+    if ((f.ground || f.coyote > 0) && (f.jumpBuffer > 0 || (jump && f.ground))) {
+      startJump(f, JUMP);
+      return 'jump';
+    }
+    return null;
+  }
+
   function moveBody(f, dt, platforms) {
+    if (f.dropThrough > 0) f.dropThrough = Math.max(0, f.dropThrough - dt);
+    if (f.jumpBuffer > 0) f.jumpBuffer = Math.max(0, f.jumpBuffer - dt);
+
     f.vy += GRAVITY * dt;
     f.x += f.vx * dt;
     f.y += f.vy * dt;
@@ -387,23 +452,27 @@
     if (f.x > WORLD_W - 80 - halfW) { f.x = WORLD_W - 80 - halfW; f.vx = 0; }
 
     f.ground = false;
+    f.onPlatform = false;
     const feet = f.y + f.h / 2;
     if (f.vy >= 0 && feet >= GROUND) {
       f.y = GROUND - f.h / 2;
       f.vy = 0;
       f.ground = true;
     }
-    if (f.vy >= 0) {
-      for (const p of platforms) {
-        const onX = f.x + halfW > p.x && f.x - halfW < p.x + p.w;
-        const top = p.y;
+    if (f.vy >= 0 && f.dropThrough <= 0) {
+      for (const plat of platforms) {
+        const onX = f.x + halfW > plat.x && f.x - halfW < plat.x + plat.w;
+        const top = plat.y;
         if (onX && feet >= top && feet <= top + 28 + f.vy * dt + 8 && (f.y - f.vy * dt) + f.h / 2 <= top + 6) {
           f.y = top - f.h / 2;
           f.vy = 0;
           f.ground = true;
+          f.onPlatform = true;
         }
       }
     }
+    if (f.ground) f.coyote = COYOTE_TIME;
+    else f.coyote = Math.max(0, (f.coyote || 0) - dt);
   }
 
   function tryAttack(f) {
@@ -447,31 +516,39 @@
   function controlPlayer(p, dt) {
     const left = keys.ArrowLeft || keys.KeyA;
     const right = keys.ArrowRight || keys.KeyD;
-    const jump = keys.ArrowUp || keys.KeyW || keys.Space;
+    const jump = !!(keys.ArrowUp || keys.KeyW || keys.Space);
+    const down = !!(keys.ArrowDown || keys.KeyS);
     const atk = keys.KeyJ || keys.KeyK;
-    p.vx = 0;
-    if (left) { p.vx -= MOVE; p.face = -1; }
-    if (right) { p.vx += MOVE; p.face = 1; }
-    if (jump && p.ground) p.vy = -JUMP;
+    let input = 0;
+    if (left && !right) input = -1;
+    else if (right && !left) input = 1;
+    applyHorizontal(p, input, dt, MOVE);
+    applyJumpInput(p, jump, down);
     if (atk) tryAttack(p);
     p.anim += dt;
   }
 
   function controlAI(e, p, dt) {
-    if (e.hp <= 0 || p.hp <= 0) { e.vx = 0; return; }
+    if (e.hp <= 0 || p.hp <= 0) { applyHorizontal(e, 0, dt, MOVE); return; }
     const dx = p.x - e.x;
     e.face = dx >= 0 ? 1 : -1;
     const dist = Math.abs(dx);
     const range = e.isMonster ? 70 : (e.weapon === 'gun' ? 280 : 110);
+    let input = 0;
+    let cap = MOVE;
     if (dist > range) {
-      e.vx = e.face * (e.isMonster ? e.unit.speed : MOVE * 0.78);
+      input = e.face;
+      cap = e.isMonster ? e.unit.speed : MOVE * 0.78;
     } else if (dist < 50 && !e.isMonster && e.weapon === 'gun') {
-      e.vx = -e.face * MOVE * 0.5;
+      input = -e.face;
+      cap = MOVE * 0.5;
     } else {
-      e.vx = 0;
       tryAttack(e);
     }
-    if (p.y + 40 < e.y && e.ground && dist < 260 && Math.random() < 0.012) e.vy = -JUMP * 0.92;
+    applyHorizontal(e, input, dt, cap);
+    if (p.y + 40 < e.y && (e.ground || e.coyote > 0) && dist < 260 && Math.random() < 0.012) {
+      startJump(e, JUMP * 0.92);
+    }
     e.anim += dt;
   }
 
@@ -479,7 +556,7 @@
     const el = $('#hud-controls');
     if (!el) return;
     if (player && player.motion === 'full') {
-      el.textContent = 'A / D 或方向键移动 · W / ↑ / 空格跳跃 · J / K / 点击攻击';
+      el.textContent = 'A / D 或方向键移动 · W / ↑ / 空格跳跃 · ↓ / S + 跳 下砖台 · J / K / 点击攻击';
     } else {
       el.textContent = '本局仅待机立绘，可移动；没有走、跳、挥的动作帧';
     }
@@ -751,7 +828,7 @@
     $('#btn-reselect').addEventListener('click', backToSelect);
 
     window.addEventListener('keydown', (e) => {
-      if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'Space', 'KeyA', 'KeyD', 'KeyW', 'KeyJ', 'KeyK'].includes(e.code)) {
+      if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Space', 'KeyA', 'KeyD', 'KeyW', 'KeyS', 'KeyJ', 'KeyK'].includes(e.code)) {
         keys[e.code] = true;
         if ($('#battle-screen').hidden === false) e.preventDefault();
       }
@@ -786,7 +863,52 @@
     });
   }
 
-  renderRoster();
-  renderPicks();
-  bind();
+  if (typeof document !== 'undefined') {
+    renderRoster();
+    renderPicks();
+    bind();
+  }
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = {
+      WORLD_W,
+      GROUND,
+      GRAVITY,
+      MOVE,
+      JUMP,
+      CHAR_H,
+      ACCEL_GROUND,
+      ACCEL_AIR,
+      FRICTION_GROUND,
+      FRICTION_AIR,
+      COYOTE_TIME,
+      JUMP_BUFFER,
+      DROP_THROUGH,
+      WORLD_PLATFORMS,
+      approach,
+      applyHorizontal,
+      startJump,
+      applyJumpInput,
+      moveBody,
+      makeBody: function (overrides) {
+        const h = CHAR_H;
+        const w = Math.round(CHAR_H * 0.52);
+        return Object.assign({
+          x: 560,
+          y: GROUND - h / 2,
+          vx: 0,
+          vy: 0,
+          w,
+          h,
+          face: 1,
+          ground: true,
+          coyote: COYOTE_TIME,
+          jumpBuffer: 0,
+          jumpHeld: false,
+          onPlatform: false,
+          dropThrough: 0
+        }, overrides || {});
+      }
+    };
+  }
 })();
