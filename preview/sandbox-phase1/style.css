@@ -429,3 +429,68 @@ canvas {
     height: 34px;
   }
 }
+
+
+#materials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mat-chip {
+  display: inline-flex;
+  gap: 6px;
+  align-items: baseline;
+  padding: 4px 8px;
+  border: 1px solid #557081;
+  border-radius: 999px;
+  background: #243744;
+  font-size: 12px;
+}
+
+.mat-chip small {
+  color: #ffdfa0;
+}
+
+.mat-empty {
+  color: #aabdc2;
+}
+
+.recipe {
+  display: grid;
+  gap: 4px;
+  min-width: 180px;
+  padding: 10px 12px;
+}
+
+.recipe strong {
+  font-size: 14px;
+}
+
+.recipe em {
+  color: #9eb6bf;
+  font-size: 11px;
+  font-style: normal;
+}
+
+.recipe small {
+  color: #d5e4df;
+  font-size: 11px;
+}
+
+.recipe.ready {
+  border-color: #86d7a2;
+  box-shadow: 0 0 0 1px #86d7a244;
+}
+
+.recipe.blocked {
+  opacity: 0.92;
+}
+
+.cost-ok {
+  color: #9be7b0;
+}
+
+.cost-miss {
+  color: #ffb4a2;
+}

@@ -181,11 +181,11 @@ const itemNames = {
   pick: '硬岩镐', sword: '棱光剑', sigil: '回响符'
 };
 const recipes = [
-  { id: 'torch', name: '火把 ×4', cost: { wood: 1, dirt: 1 }, out: 4 },
-  { id: 'brick', name: '青砖 ×4', cost: { stone: 3 }, out: 4 },
-  { id: 'pick', name: '硬岩镐', cost: { wood: 4, stone: 8, copper: 4 }, out: 1 },
-  { id: 'sword', name: '棱光剑', cost: { wood: 2, copper: 5, crystal: 2 }, out: 1 },
-  { id: 'sigil', name: '回响符（召唤棱壳巨兽）', cost: { copper: 8, crystal: 5, fang: 3 }, out: 1 }
+  { id: 'torch', name: '火把 ×4', cost: { wood: 1, dirt: 1 }, out: 4, tip: '最先能做：照亮地下' },
+  { id: 'brick', name: '青砖 ×4', cost: { stone: 3 }, out: 4, tip: '挖到灰石后可做' },
+  { id: 'pick', name: '硬岩镐', cost: { wood: 3, stone: 6 }, out: 1, tip: '加快挖掘；开局已送一把' },
+  { id: 'sword', name: '棱光剑', cost: { wood: 2, copper: 5, crystal: 2 }, out: 1, tip: '近战伤害更高' },
+  { id: 'sigil', name: '回响符（召唤棱壳巨兽）', cost: { copper: 8, crystal: 5, fang: 3 }, out: 1, tip: '材料齐全后召唤头目' }
 ];
 for (const weapon of officialWeapons) itemNames[weapon.id] = weapon.name;
 const slots = ['dirt', 'stone', 'wood', 'brick', 'torch', 'pick', 'sword', 'platform', 'officialWeapon'];
@@ -327,7 +327,7 @@ function fresh() {
   edits = {};
   inv = {
     dirt: 16, wood: 5, stone: 2, copper: 0, crystal: 0, brick: 0,
-    torch: 4, fang: 0, core: 0, pick: 0, sword: 0, sigil: 0, ...Object.fromEntries(officialWeapons.map(w => [w.id, 1]))
+    torch: 4, fang: 0, core: 0, pick: 1, sword: 0, sigil: 0, ...Object.fromEntries(officialWeapons.map(w => [w.id, 1]))
   };
   selected = 0;
   equippedWeaponId = null;
@@ -370,6 +370,8 @@ function load() {
     edits = data.edits || {};
     inv = { ...data.inv };
     for (const weapon of officialWeapons) inv[weapon.id] = inv[weapon.id] ?? 1;
+    // 旧存档可能 pick 为 0；本期优化保证至少有一把硬岩镐可挖。
+    if (!(inv.pick > 0)) inv.pick = 1;
     equippedWeaponId = officialWeapons.some(weapon => weapon.id === data.equippedWeaponId)
       ? data.equippedWeaponId : null;
     selected = Number.isInteger(data.selected) ? data.selected : 0;
@@ -976,18 +978,15 @@ function move(dt) {
   }
 }
 
-function mine(dt) {
-  if (!mouse.left) {
-    mining = null;
-    return;
-  }
-  const { x: tx, y: ty } = targetTile();
-  const type = tile(tx, ty);
-  if (!type || !defs[type] || Math.hypot(tx * T + T / 2 - player.x, ty * T + T / 2 - player.y) > T * 5) return;
-  if (!mining || mining.x !== tx || mining.y !== ty) mining = { x: tx, y: ty, progress: 0 };
-  const toolSpeed = inv.pick > 0 ? 1.8 : 1;
-  mining.progress += dt * toolSpeed / defs[type].hard;
-  if (mining.progress < 1) return;
+function digReachOk(tx, ty) {
+  return Math.hypot(tx * T + T / 2 - player.x, ty * T + T / 2 - player.y) <= T * 5.5;
+}
+
+function softBlock(type) {
+  return !!type && defs[type] && defs[type].hard <= 0.7;
+}
+
+function breakTile(tx, ty, type) {
   edits[`${tx},${ty}`] = null;
   if (player.ground && !groundAt(player)) {
     player.ground = false;
@@ -999,6 +998,38 @@ function mine(dt) {
   mining = null;
   refresh();
   save();
+}
+
+function faceTowardMouse() {
+  const worldX = mouse.x + player.x - SW / 2;
+  if (Math.abs(worldX - player.x) > 6) player.face = Math.sign(worldX - player.x) || player.face;
+}
+
+function mine(dt) {
+  if (!mouse.left) return;
+  const { x: tx, y: ty } = targetTile();
+  const type = tile(tx, ty);
+  if (!type || !defs[type] || !digReachOk(tx, ty)) {
+    if (mining) mining = null;
+    return;
+  }
+  faceTowardMouse();
+  if (!mining || mining.x !== tx || mining.y !== ty) mining = { x: tx, y: ty, progress: 0 };
+  const toolSpeed = (inv.pick > 0 ? 2.2 : 1.15) * (softBlock(type) ? 3.2 : 1);
+  mining.progress += dt * toolSpeed / defs[type].hard;
+  if (mining.progress < 1) return;
+  breakTile(tx, ty, type);
+}
+
+function finishSoftMineOnRelease() {
+  if (!mining) return;
+  const type = tile(mining.x, mining.y);
+  if (!softBlock(type) || !digReachOk(mining.x, mining.y)) {
+    mining = null;
+    return;
+  }
+  // 软块支持“点一下”：若按下时还没挖完，松手也收尾挖掉。
+  breakTile(mining.x, mining.y, type);
 }
 
 function place() {
@@ -1025,26 +1056,36 @@ function place() {
   refresh();
 }
 
+function attackTargetInFront(entity, reachX, reachY) {
+  const dx = entity.x - player.x;
+  const dy = entity.y - player.y;
+  if (Math.abs(dx) > reachX || Math.abs(dy) > reachY) return false;
+  // 同列或面向目标即可命中；避免 Math.sign(0) 导致贴脸打不中。
+  return dx === 0 || Math.sign(dx) === player.face || Math.abs(dx) < 18;
+}
+
 function attack() {
-  if (player.attack > 0) return;
+  if (!player || player.attack > 0) return;
+  faceTowardMouse();
   player.attack = 0.22;
   const equippedId = slots[selected] === 'officialWeapon' ? equippedWeaponId : slots[selected];
   const weapon = officialWeapons.find(item => item.id === equippedId);
+  const craftedSword = !weapon && inv.sword > 0 && slots[selected] === 'sword';
   const isGun = weapon?.type === 'gun';
   const isSpear = weapon?.type === 'spear';
-  const reach = isGun ? 250 : isSpear ? 92 : 62;
-  const damage = isGun ? 19 : isSpear ? 22 : weapon ? 24 : inv.sword ? 38 : 20;
+  const reach = isGun ? 280 : isSpear ? 108 : craftedSword ? 86 : weapon ? 84 : 78;
+  const damage = isGun ? 19 : isSpear ? 22 : weapon ? 24 : craftedSword ? 38 : 22;
+  let hitCount = 0;
   for (const mob of mobs) {
-    if (Math.abs(mob.x - player.x) < reach && Math.abs(mob.y - player.y) < (isGun ? 35 : 55) &&
-        Math.sign(mob.x - player.x) === player.face) {
-      mob.hp -= damage;
-      mob.vx = player.face * (isGun ? 125 : 220);
-    }
+    if (!attackTargetInFront(mob, reach, isGun ? 48 : 62)) continue;
+    mob.hp -= damage;
+    mob.vx = player.face * (isGun ? 125 : 220);
+    hitCount += 1;
   }
-  if (boss && Math.abs(boss.x - player.x) < (isGun ? 260 : 75) && Math.abs(boss.y - player.y) < (isGun ? 42 : 75) &&
-      Math.sign(boss.x - player.x) === player.face) {
-    boss.hp -= isGun ? 14 : weapon ? (isSpear ? 18 : 20) : inv.sword ? 28 : 13;
+  if (boss && attackTargetInFront(boss, isGun ? 280 : 96, isGun ? 52 : 80)) {
+    boss.hp -= isGun ? 14 : weapon ? (isSpear ? 18 : 20) : craftedSword ? 28 : 16;
     boss.vx = player.face * (isGun ? 55 : 115);
+    hitCount += 1;
     if (boss.hp <= 0) {
       boss = null;
       won = true;
@@ -1054,6 +1095,11 @@ function attack() {
       save();
       refresh();
     }
+  }
+  if (!hitCount) {
+    const near = mobs.some(mob => Math.hypot(mob.x - player.x, mob.y - player.y) < 140) ||
+      (boss && Math.hypot(boss.x - player.x, boss.y - player.y) < 160);
+    if (near && toastTimer <= 0) say('再靠近一点，或把准星对准怪物后左键攻击');
   }
 }
 
@@ -1232,10 +1278,18 @@ function refresh() {
       refresh();
     };
   });
-  document.querySelector('#materials').textContent = Object.entries(inv)
-    .filter(([, count]) => count > 0)
-    .map(([id, count]) => `${itemNames[id] || id} ${count}`)
-    .join('　·　') || '背包空空';
+  const materialOrder = ['dirt', 'stone', 'wood', 'copper', 'crystal', 'brick', 'torch', 'pick', 'sword', 'fang', 'core', 'sigil'];
+  const materialEntries = materialOrder
+    .filter(id => (inv[id] || 0) > 0)
+    .map(id => [id, inv[id]]);
+  for (const [id, count] of Object.entries(inv)) {
+    if ((count || 0) <= 0 || materialOrder.includes(id) || id.startsWith('weapon')) continue;
+    materialEntries.push([id, count]);
+  }
+  document.querySelector('#materials').innerHTML = materialEntries.length
+    ? materialEntries.map(([id, count]) =>
+      `<span class="mat-chip"><b>${itemNames[id] || id}</b><small>×${count}</small></span>`).join('')
+    : '<span class="mat-empty">背包空空</span>';
   const arsenal = document.querySelector('#arsenal');
   if (!arsenal.dataset.built) {
     arsenal.innerHTML = officialWeapons.map(weapon => {
@@ -1261,9 +1315,14 @@ function refresh() {
   }
   document.querySelector('#recipes').innerHTML = recipes.map(recipe => {
     const canCraft = Object.entries(recipe.cost).every(([id, count]) => (inv[id] || 0) >= count);
-    const cost = Object.entries(recipe.cost).map(([id, count]) => `${itemNames[id]} ${count}`).join('、');
-    return `<button class="recipe" data-recipe="${recipe.id}" ${canCraft ? '' : 'disabled'}>` +
-      `${recipe.name}<br><small>需要 ${cost}</small></button>`;
+    const cost = Object.entries(recipe.cost).map(([id, count]) => {
+      const have = inv[id] || 0;
+      const ok = have >= count;
+      return `<span class="${ok ? 'cost-ok' : 'cost-miss'}">${itemNames[id]} ${have}/${count}</span>`;
+    }).join(' · ');
+    const tip = recipe.tip ? `<em>${recipe.tip}</em>` : '';
+    return `<button class="recipe ${canCraft ? 'ready' : 'blocked'}" data-recipe="${recipe.id}" type="button">` +
+      `<strong>${recipe.name}</strong>${tip}<small>${cost}</small></button>`;
   }).join('');
   document.querySelectorAll('[data-recipe]').forEach(button => {
     button.onclick = () => craft(button.dataset.recipe);
@@ -1287,7 +1346,13 @@ function craft(id) {
     say('已有回响符，无需重复合成。');
     return;
   }
-  if (!Object.entries(recipe.cost).every(([item, count]) => (inv[item] || 0) >= count)) return;
+  const missing = Object.entries(recipe.cost)
+    .filter(([item, count]) => (inv[item] || 0) < count)
+    .map(([item, count]) => `${itemNames[item]}还差 ${count - (inv[item] || 0)}`);
+  if (missing.length) {
+    say(`还不能合成${recipe.name.split('（')[0]}：${missing.join('，')}`);
+    return;
+  }
   for (const [item, count] of Object.entries(recipe.cost)) inv[item] -= count;
   if (id === 'sigil') {
     inv.sigil = 0;
@@ -1299,6 +1364,9 @@ function craft(id) {
     say('回响震动！棱壳巨兽从地下现身！');
   } else {
     inv[id] = (inv[id] || 0) + recipe.out;
+    const slotIndex = slots.indexOf(id);
+    if (slotIndex >= 0) selected = slotIndex;
+    say(`已合成 ${recipe.name}，可在快捷栏使用`);
   }
   refresh();
   save();
@@ -1349,12 +1417,78 @@ function mobilePlaceAim() {
   return false;
 }
 
+function aimEntityUnderCursor() {
+  const worldX = mouse.x + player.x - SW / 2;
+  const worldY = mouse.y + cameraY() - SH / 2;
+  const bodies = [...mobs];
+  if (boss) bodies.push(boss);
+  let best = null;
+  let bestDist = 36;
+  for (const body of bodies) {
+    const dist = Math.hypot(body.x - worldX, body.y - worldY);
+    const radius = Math.max(body.w, body.h) * 0.7 + 10;
+    if (dist <= radius && dist < bestDist) {
+      best = body;
+      bestDist = dist;
+    }
+  }
+  return best;
+}
+
+function beginDigOrAttack(event) {
+  if (!player || !character) return;
+  setMouseFromEvent(event);
+  faceTowardMouse();
+  const { x: tx, y: ty } = targetTile();
+  const type = tile(tx, ty);
+  const canDig = type && defs[type] && digReachOk(tx, ty);
+  const aimedMob = aimEntityUnderCursor();
+  if (aimedMob && (!canDig || Math.hypot(aimedMob.x - player.x, aimedMob.y - player.y) < T * 3.5)) {
+    mouse.left = false;
+    attack();
+    return;
+  }
+  if (canDig) {
+    mouse.left = true;
+    if (!mining || mining.x !== tx || mining.y !== ty) mining = { x: tx, y: ty, progress: 0 };
+    // 软块点按：首帧直接挖掉，避免“点一下没反应”。
+    if (softBlock(type)) breakTile(tx, ty, type);
+    return;
+  }
+  mouse.left = false;
+  attack();
+}
+
+let lastDigPointerAt = 0;
 canvas.addEventListener('mousemove', setMouseFromEvent);
-canvas.addEventListener('mousedown', event => {
-  if (event.button === 0) mouse.left = true;
-  if (event.button === 2) place();
+canvas.addEventListener('pointerdown', event => {
+  if (event.button !== 0) return;
+  event.preventDefault();
+  lastDigPointerAt = performance.now();
+  beginDigOrAttack(event);
 });
-window.addEventListener('mouseup', () => mouse.left = false);
+canvas.addEventListener('mousedown', event => {
+  // 只处理画布上的点击，避免点背包等按钮时误挖或误攻击。
+  // 触屏会先 pointerdown 再合成 mousedown；50ms 内忽略，避免挖一下又误攻击。
+  if (event.target !== canvas) return;
+  if (event.button === 0) {
+    if (performance.now() - lastDigPointerAt < 50) return;
+    event.preventDefault();
+    beginDigOrAttack(event);
+  }
+  if (event.button === 2) {
+    setMouseFromEvent(event);
+    place();
+  }
+});
+window.addEventListener('mouseup', () => {
+  if (mouse.left) finishSoftMineOnRelease();
+  mouse.left = false;
+});
+window.addEventListener('pointerup', () => {
+  if (mouse.left) finishSoftMineOnRelease();
+  mouse.left = false;
+});
 canvas.addEventListener('contextmenu', event => event.preventDefault());
 window.addEventListener('keydown', event => {
   const key = event.key.toLowerCase();
@@ -1398,7 +1532,13 @@ const touchMine = document.querySelector('#touch-mine');
 touchMine.addEventListener('pointerdown', event => {
   event.preventDefault();
   mobileAim();
+  const { x: tx, y: ty } = targetTile();
+  const type = tile(tx, ty);
   mouse.left = true;
+  if (type && defs[type] && digReachOk(tx, ty)) {
+    mining = { x: tx, y: ty, progress: 0 };
+    if (softBlock(type)) breakTile(tx, ty, type);
+  }
 });
 document.querySelector('#touch-place').addEventListener('pointerdown', event => {
   event.preventDefault();
@@ -1407,7 +1547,12 @@ document.querySelector('#touch-place').addEventListener('pointerdown', event => 
 for (const eventName of ['pointerup', 'pointercancel', 'pointerleave']) {
   touchMine.addEventListener(eventName, () => mouse.left = false);
 }
-document.querySelector('#touch-hit').onclick = attack;
+document.querySelector('#touch-hit').onclick = () => {
+  // 触屏没有准星时，默认打角色面朝方向。
+  mouse.x = SW / 2 + player.face * 48;
+  mouse.y = SH / 2;
+  attack();
+};
 setInterval(() => {
   if (player) save();
 }, 12000);

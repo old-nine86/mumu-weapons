@@ -13,6 +13,8 @@ The site should feel like a polished toy product experience: soft, cute, high qu
 - Admin console: https://old-nine86.github.io/mumu-weapons/admin.html
 - Backend: Supabase project shared by Chinese site, English site, forum, uploads, review workflow, and admin tools.
 
+As of 2026-12-05, the owner paused further deepening of the overall website track after last week's website-section work did not land well enough to keep pushing. The current mainline is the sandbox / brick-world preview at `preview/sandbox-phase1.html` and `preview/sandbox-phase1/`. The live URLs above are unchanged. That preview does not replace `game.html`. Vision is not deployed. Commerce URLs remain empty and inactive. Existing website preview work, assets, and history are retained and are no longer the active focus.
+
 ## Completed Milestones
 
 ### Phase 1: Visual Rebuild
@@ -117,23 +119,44 @@ The site should feel like a polished toy product experience: soft, cute, high qu
 
 ## Near-Term Roadmap
 
-The V2 preview family under `preview/` is the current art and interaction track. Do not replace live `index.html`, `en/`, `admin.html`, or `game.html` until the owner explicitly asks to publish those live pages. On 2026-11-29 the owner asked to submit and put online what is actually ready: the playable sandbox phase 1 is committed as `preview/sandbox-phase1.html` only. It does not replace `game.html`. Star Ranger (ENFP) is idle-only in that preview. `preview/v2-admin-extra-rpcs.sql` was reviewed read-only the same day and is still not applied. Vision is not deployed. Commerce URLs remain empty and inactive.
+As of 2026-12-05, the owner decided to stop deepening the overall website track. Last week's website-section work did not land well enough to continue that push. The current mainline is the sandbox / brick world in `preview/sandbox-phase1.html` and `preview/sandbox-phase1/`.
 
-### Next Phase: Multi-channel Finished-Image Processing (2026-11-21 later, unpublished)
+Do not replace live `index.html`, `en/`, `admin.html`, or `game.html` until the owner explicitly asks to publish those live pages. The playable sandbox phase 1 stays preview-only and does not replace `game.html`. Star Ranger (ENFP) is still idle-only in that preview; do not attach unfinished action frames, and do not start ISTJ. `preview/v2-admin-extra-rpcs.sql` is still not applied. Vision is not deployed. Commerce URLs remain empty and inactive. Existing assets, history, and unpublished website or AI preview work are kept; they are just no longer the active focus. The latest published sandbox preview fixes remain `a3ee786` (arsenal thumbnail reuse, camera clamp, trident-head crop). Click-to-tile aim under the clamped camera has already been visually confirmed and should not be reopened. Official-weapon thumbnails may still appear late on Slow 3G when the bag first opens; do not invent another preload scheme.
+
+### Current Mainline: Sandbox / Brick World (from 2026-12-05)
+
+Goal: deepen the already playable first-phase preview in `preview/` only. Build on the existing `preview/sandbox-phase1/game.js` systems rather than starting a second sandbox or touching live `game.html`.
+
+Likely next-phase work, in this order, should stay inside what the current preview already supports:
+
+- Movement and platform feel, using the existing coyote time, jump buffer, accel/friction, and wood-platform landing in `move()` / `moveBody()` / `groundAt()`.
+- Clearer roles for the three existing layer mobs and a more complete 棱壳巨兽 encounter, using `ai()`, `updateBoss()`, `attack()`, and `craft('sigil')`. Mid-fight boss state is not in the current save.
+- A small expansion of crafting and building on the current recipes, inventory, hotbar, and `place()` rules.
+- Richer underground terrain on the current seeded generator, without changing the surface height band (`surface()` stays clamped to y=20–36 so standing on grass does not reopen the camera clamp).
+- More readable cave lighting and draw cost on the existing offscreen light mask, torch `lights` array, and view-culled tile draw.
+
+ENFP full actions wait until the current method lock is lifted. That is not this phase.
+
+### Paused: Website Preview Deepening (from 2026-12-05)
+
+The V2 preview family under `preview/` remains in the repo and must not be deleted. Formal replacement of live site pages stays blocked until the owner explicitly asks to publish. This track is paused and is not the current mainline.
+
+The following website and image-processing notes are retained for history. They are no longer high-priority next work.
+
+#### Multi-channel Finished-Image Processing (2026-11-21 later, unpublished)
 
 - Preview review studio now exposes Auto, Cloud image API, Local Image Workshop (desktop ComfyUI gateway; review-only), and two reserved third-party API slots. Auto uses the first available non-paid channel and never silently spends an unconfirmed paid channel. Built-in GenerateImage remains an offline experiment only, not a production site channel.
 - Local workshop stays default-off: no probe unless a loopback/LAN/https allowlisted gateway is configured, and public upload origins cannot reach the desktop. The real ComfyUI/workshop bot session is not connected yet.
 - Updated local verification: 90 Node regressions + 20 in-memory PostgreSQL checks; 31 Deno core tests repeated. `liveEnabled` remains false. See `docs/PROCESS_WEAPON.md`.
 
-### Next Phase: Single Finished-Image API (2026-11-21, highest priority, unpublished)
+#### Single Finished-Image API (2026-11-21, unpublished)
 
 - User superseded the mask-pasteback generation direction: one `process-weapon` endpoint edits the original into a finished pastel cabinet candidate. No generation password; server-issued short-lived per-weapon receipts, atomic daily/attempt caps, retry request-ID/predecessor guards and uncertain-charge lockout.
 - The preview studio now automatically processes a valid pending receipt, shows original/result and failure/cost-confirmed retry. `liveEnabled=false`; old anonymous upload has no trusted issuer yet and explicitly does NOT launch paid generation. Issuer helper exists server-side, but ownership verification integration and post-review publication adapter remain gates, not implemented production services.
 - Single-call editing may remove the floor more completely but may redraw parts. `fidelityVerified=false`; manual review remains mandatory before public assets/weapon approval. One built-in subscription-only photo experiment produced a better-looking opaque cabinet image, NOT a production API pass.
 - New SQL is a separate unapplied draft. No deployment/secrets/DB/commit/push, no live index/admin/game/en changes. 75 Node regressions + 19 in-memory PostgreSQL checks and 17 repeated Deno core tests passed; production model/Storage/concurrency, JPEG EXIF/rotation and true browser visual checks remain unverified. See `docs/PROCESS_WEAPON.md`.
 
-### Previous Direction: Mask + Original RGB (2026-11-17, retained historical implementation)
-
+#### Previous Direction: Mask + Original RGB (2026-11-17, retained historical implementation)
 
 Release baseline: 2026-11-10 cutout cleanup `52fe69f` and preview polish `f0e31a8` were published. Subsequent browser auto-cutout work is unpublished. The 2026-11-17 AI direction below is also local-only and not deployed.
 
@@ -144,31 +167,19 @@ Release baseline: 2026-11-10 cutout cleanup `52fe69f` and preview polish `f0e31a
 - Independent hardening now has 43 Node tests, 29 repeated core tests on local Deno plus 2 loopback HTTP tests, and 10 in-memory PGlite/Postgres SQL/role/RLS tests passing. Source fingerprints, immutable state guards, original/candidate signature refresh, resumable upload receipts, explicit uncertain insert conflicts, bounded anonymous private-original slots and operator-only reconciliation are implemented. Production multi-connection locking, Supabase Storage/platform behavior, Edge limits, exact model/account support, image fidelity and mobile/browser visuals remain staging gates. See `docs/AI_REFINEMENT.md`.
 - Owner approval is required before SQL, secrets/model configuration, storage changes, deployment or any paid photo trial. Automatic player queue is phase two, not implemented; it needs server-side identity/quota, signed uploads, durable workers/checkpoints and explicit spend policy.
 
-### Next Phase: V2 Preview Polish (high priority)
+#### V2 Preview Polish (paused)
 
-Goal: keep refining the approved character-gallery art direction — macaron colors, full-bleed brick photography, real weapon photos, pink-blue gradient cards, and a soft premium toy-cabinet feel — without changing the live site.
+The approved character-gallery art direction — macaron colors, full-bleed brick photography, real weapon photos, pink-blue gradient cards, and a soft premium toy-cabinet feel — stays in the preview pages. Do not change the live site. World-tree avatar-to-frame alignment and roughly 390px mobile layout are already done in preview; keep them intact. Keep consumer-facing copy in plain Chinese; do not surface table, RPC, or SQL identifiers.
 
-- Continue polishing the Chinese homepage, character gallery, and the other preview pages so they stay visually unified.
-- World-tree avatar-to-frame alignment and roughly 390px mobile layout are already done in preview; keep them intact while polishing.
-- Keep consumer-facing copy in plain Chinese; do not surface table, RPC, or SQL identifiers.
+#### Admin Preview To Real Data (paused, database changes still need owner approval)
 
-### Next Phase: Admin Preview To Real Data (high priority, database changes need owner approval)
+The unfinished admin capabilities still exist as a preview: dashboard totals, forum moderation, upload-quota editing, and moderation history. After the owner agrees, `preview/v2-admin-extra-rpcs.sql` can be applied in the Supabase SQL editor. Do not replace live `admin.html` until the owner asks to publish. The legacy AI workbench remains untouched on live `admin.html`.
 
-Goal: land the unfinished admin capabilities that now exist as a preview: dashboard totals, forum moderation, upload-quota editing, and moderation history.
+#### Upload And Forum Preview Ready For Cutover (paused, preview only)
 
-- After the owner agrees, apply `preview/v2-admin-extra-rpcs.sql` in the Supabase SQL editor so forum hide/unhide, quota writes, dashboard counts, and history work on real data.
-- Keep wiring the preview admin against existing review capabilities for pending weapons, approved weapons, and promotion proofs.
-- Do not replace live `admin.html` until the owner asks to publish.
-- The legacy AI workbench remains untouched on live `admin.html`; new safe refinement is isolated in `preview/v2-ai-review.html` and is now the priority. Do not publish the legacy browser-key flow as the new cloud workflow.
+`preview/v2-upload.html` and `preview/v2-forum.html` remain in the preview family. Formal replacement of the live upload and forum UI still waits for an explicit publish request.
 
-### Next Phase: Upload And Forum Preview Ready For Cutover (high priority, preview only)
-
-Goal: finish the upload and public forum preview pages in the same art system so they can later replace the live sections.
-
-- Keep iterating `preview/v2-upload.html` and `preview/v2-forum.html`.
-- Formal replacement of the live upload and forum UI waits for an explicit publish request.
-
-### Later, when there is spare capacity
+### Later, when there is spare capacity or the owner reopens a paused track
 
 #### Cloud Vision Deployment
 
@@ -179,14 +190,15 @@ Goal: activate real vision analysis without exposing provider keys in the public
 - Verify one Chinese and one English uploaded photo through the live endpoint.
 - Monitor latency, cost, incomplete results, and fallback frequency before enabling it for every visitor.
 
-#### Sandbox Rendering Architecture
+#### Formal Sandbox Rendering Architecture (`game.html`, not the current preview mainline)
 
-Goal: finish the remaining Canvas and scene boundaries now that gameplay state and UI logic are modular.
+Goal: finish the remaining Canvas and scene boundaries now that gameplay state and UI logic in the live sandbox are modular.
 
 - Split backgrounds, tiles, actors, effects, lighting, and minimap rendering out of `game.html`.
 - Introduce a render-state snapshot so drawing code does not mutate gameplay state.
 - Add lightweight render smoke tests and keep browser screenshots for desktop/mobile framing.
 - Preserve the current desktop/mobile controls and visual framing during the split.
+- This is separate from deepening `preview/sandbox-phase1/`. Do not treat it as the current mainline.
 
 #### Commercial Activation
 
@@ -207,7 +219,7 @@ Goal: strengthen community ownership and abuse controls as uploads and forum act
 #### Other spare-capacity items
 
 - Port the AI refinement workbench into the V2 admin preview.
-- Build English V2 preview pages.
+- Build English V2 preview pages. (English V2 preview pages already exist under `preview/` as of 2026-11-29; live `en/` replacement still waits for an explicit publish request.)
 - Publish the V2 pages to the live GitHub Pages site only when asked, after `node scripts/preflight-check.mjs` passes.
 
 ## Long-Term Roadmap
