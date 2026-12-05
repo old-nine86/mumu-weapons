@@ -8,11 +8,6 @@ const SW = 960;
 const SH = 540;
 canvas.width = SW;
 canvas.height = SH;
-const lightCanvas = document.createElement('canvas');
-lightCanvas.width = SW;
-lightCanvas.height = SH;
-const lightCtx = lightCanvas.getContext('2d');
-
 const characterRoster = [
   ['炎之统帅','ENTJ','指挥官','#c0392b','#e74c3c','#ff6b35','sword'],
   ['暗影军师','INTJ','建筑师','#2c3e50','#34495e','#7f8c8d','sword'],
@@ -521,9 +516,13 @@ function draw() {
   const cx = player.x;
   const cy = cameraY();
   const depth = depthAt(player.x, player.y);
-  ctx.fillStyle = depth < 3 ? '#79b9d0' : '#182630';
+  // Keep the world fully lit. The old underground darkness mask turned the
+  // screen black in shallow caves and flashed when jumping or walking down
+  // steps across the depth threshold.
+  ctx.fillStyle = '#79b9d0';
   ctx.fillRect(0, 0, SW, SH);
-  if (depth < 3) {
+  const surfacePx = surface(Math.floor(cx / T)) * T;
+  if (cy - SH / 2 < surfacePx + T * 2) {
     ctx.fillStyle = '#d7efc1';
     ctx.fillRect(0, SH * 0.65, SW, SH * 0.35);
   }
@@ -533,13 +532,12 @@ function draw() {
   const y1 = Math.min(H, Math.ceil((cy + SH / 2) / T) + 1);
 
   // Draw the distant scenery before the terrain tiles.
-  if (depth < 4) {
-    for (let x = x0; x < x1; x++) {
-      if (hash(x, 24) <= 0.982) continue;
-      const [sx, sy] = screenPos(x, surface(x) - 7, cx, cy);
-      ctx.fillStyle = '#47754d';
-      ctx.fillRect(sx - 20, sy + 18, 64, 54);
-    }
+  for (let x = x0; x < x1; x++) {
+    if (hash(x, 24) <= 0.982) continue;
+    const [sx, sy] = screenPos(x, surface(x) - 7, cx, cy);
+    if (sy > SH || sy + 72 < 0) continue;
+    ctx.fillStyle = '#47754d';
+    ctx.fillRect(sx - 20, sy + 18, 64, 54);
   }
   // Background walls are decorative only and never enter tile collision.
   const dirtWall = artImages.wallDirt;
@@ -567,33 +565,6 @@ function draw() {
 
   for (const mob of mobs) drawMob(mob, cx, cy);
   if (boss) drawBoss(cx, cy);
-
-  // Underground darkness is composited from a reusable offscreen mask.
-  if (depth >= 3) {
-    lightCtx.globalCompositeOperation = 'source-over';
-    lightCtx.clearRect(0, 0, SW, SH);
-    lightCtx.fillStyle = 'rgba(3,7,12,.96)';
-    lightCtx.fillRect(0, 0, SW, SH);
-    lightCtx.globalCompositeOperation = 'destination-out';
-    const [px, py] = screenPos(player.x / T, player.y / T, cx, cy);
-    const playerRadius = depth >= 22 ? 64 : 52;
-    const playerAlpha = depth >= 22 ? 0.96 : 0.93;
-    const playerGlow = lightCtx.createRadialGradient(px, py, 5, px, py, playerRadius);
-    playerGlow.addColorStop(0, `rgba(0,0,0,${playerAlpha})`);
-    playerGlow.addColorStop(1, 'rgba(0,0,0,0)');
-    lightCtx.fillStyle = playerGlow;
-    lightCtx.fillRect(px - playerRadius, py - playerRadius, playerRadius * 2, playerRadius * 2);
-    for (const light of lights) {
-      const [lx, ly] = screenPos(light.x, light.y, cx, cy);
-      const glow = lightCtx.createRadialGradient(lx, ly, 5, lx, ly, 220);
-      glow.addColorStop(0, 'rgba(0,0,0,1)');
-      glow.addColorStop(1, 'rgba(0,0,0,0)');
-      lightCtx.fillStyle = glow;
-      lightCtx.fillRect(lx - 220, ly - 220, 440, 440);
-    }
-    lightCtx.globalCompositeOperation = 'source-over';
-    ctx.drawImage(lightCanvas, 0, 0);
-  }
 
   drawPlayer(cx, cy);
   drawTarget(cx, cy);
